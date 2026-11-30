@@ -52,10 +52,25 @@
     plugins: [RevealHighlight, RevealNotes],
   });
 
-  window.deck = deck; // für Navigation/Tests zugänglich
+  window.deck = deck;
+
+  const isPrint = /print-pdf/gi.test(window.location.search);
+
+  function renderAllForPrint() {
+    const slides = document.querySelectorAll("section[data-chart], section:has(code[data-src])");
+    document.querySelectorAll("section").forEach((s) => renderFor(s));
+    if (D3Demo.horizonStop) D3Demo.horizonStop();
+    window.__d3AllRendered = true;
+    return slides.length;
+  }
+  window.renderAllForPrint = renderAllForPrint;
 
   deck.initialize().then(() => {
-    // Erste Folie ggf. mit Chart
+    if (isPrint) {
+      renderAllForPrint();
+      return;
+    }
+
     renderFor(deck.getCurrentSlide());
 
     deck.on("slidechanged", (event) => {

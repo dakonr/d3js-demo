@@ -20,11 +20,17 @@
         <h1 class="title-main">D3<span class="accent">.js</span></h1>
         <h3 class="title-sub">Data-Driven Documents</h3>
         <p class="title-meta">Datenvisualisierung & Visual Analytics - Daniel Konrad</p>
-        <p class="title-hint">→ / Leertaste zum Blättern · <kbd>S</kbd> Speaker-Notes · <kbd>ESC</kbd> Übersicht</p>
-        <aside class="notes">
-          Jede Visualisierung wird live mit D3 gerendert. Kein Screenshot, echtes SVG.
-          Navigation mit Pfeiltasten. Mit ESC die Folienübersicht.
-        </aside>
+        <p class="title-hint">→ / Leertaste zum Blättern · <kbd>S</kbd> Speaker-Notes · <kbd>ESC</kbd> Übersicht · <a href="https://daniel-konrad.com/d3js-demo" target="_blank">Interaktive Demo</a></p>
+          <aside class="notes">
+            Diese Präsentation ist selbst eine D3-Demo:
+            Jede Visualisierung wird live im Browser mit D3 gerendert, kein Screenshot,
+            sondern echtes SVG, das ihr im Entwickler-Tools-Inspektor aufklappen könntet.
+            Ablauf kurz ankündigen: erst was D3 ist und die drei Kernideen, dann die
+            Standard-Diagramme, danach was D3 dynamisch kann, reale Data Stories und zum
+            Schluss sechs besondere Darstellungsformen.
+            Auf jeder Diagramm-Folie steht links der
+            zugehörige Kern-Code, rechts die daraus entstandene Grafik.
+          </aside>
       </section>
 
       <!-- ============ 2. WAS IST D3 ============ -->
@@ -39,9 +45,17 @@
           </ul>
           <p class="fragment muted">→ Maximale Freiheit statt vorgefertigter Diagramme</p>
           <aside class="notes">
-            D3 ist bewusst low-level. Man bekommt keine "barChart()"-Funktion,
-            sondern Bausteine: Skalen, Achsen, Selektionen, Übergänge.
-            Das macht die Lernkurve steiler, lässt aber viel Freiheit für individuelle Visualisierungen.
+            D3 steht für Data-Driven Documents, entwickelt ab 2011 von Mike Bostock,
+            ursprünglich aus seiner Forschung an der Stanford-Uni (Vorgänger: Protovis).
+            Der zentrale Punkt: D3 ist bewusst low-level. Man bekommt KEINE fertige
+            barChart()- oder pieChart()-Funktion wie bei Chart.js. Stattdessen bekommt
+            man Bausteine: Skalen, Achsen, Selektionen, Pfad-Generatoren, Übergänge.
+            D3 ist nicht IKEA (fertiges Regal), sondern der
+            Baumarkt (Bretter, Schrauben, Werkzeug). Mehr Arbeit, aber man kann exakt das
+            bauen, was man will. Das macht die Lernkurve steil.
+            Wichtig für die Einordnung: Wer nur schnell ein Standard-Dashboard braucht,
+            ist mit Chart.js oder Plotly oft schneller. D3 lohnt sich, wenn die
+            Visualisierung maßgeschneidert, interaktiv oder erzählerisch sein soll.
           </aside>
         </section>
 
@@ -69,8 +83,20 @@ const x = d3.scaleLinear()
           <h4>3 · Data-Join: <span class="muted">enter / update / exit</span></h4>
           <p class="muted">Daten ↔ DOM-Elemente werden automatisch abgeglichen.</p>
           <aside class="notes">
-            Das Data-Join ist das Herzstück. Mehr Elemente als DOM-Knoten? → enter.
-            Weniger? → exit. Gleich viele? → update. .join() fasst das seit D3 v5 zusammen.
+            Drei Ideen, die in fast jedem D3-Code wiederkehren.
+            ERSTENS Select: Wie jQuery wählt man DOM-Elemente aus, aber selectAll
+            wählt bewusst auch Elemente, die noch gar nicht existieren. Das klingt
+            seltsam, ist aber der Trick für das Data-Join.
+            ZWEITENS Scale: Eine Skala ist eine Funktion, die von der Daten-Welt
+            (domain, z.B. 0 bis 100 Einwohner) in die Pixel-Welt (range, z.B. 0 bis
+            500 Pixel) übersetzt. x(50) gibt dann die Pixel-Position für den Wert 50.
+            Das ist der Kern fast jeder Positionierung in D3.
+            DRITTENS Data-Join, das eigentliche Herzstück: D3 gleicht ein Daten-Array
+            mit vorhandenen DOM-Elementen ab. Mehr Daten als Elemente? Die überzähligen
+            landen in der enter-Selektion (neu anlegen). Weniger Daten? exit (entfernen).
+            Gleich viele? update (vorhandene anpassen). .join() fasst diese drei Fälle
+            seit D3 v5 in einem Aufruf zusammen, früher musste man enter/exit einzeln
+            schreiben. Auf der Transitions-Folie später sieht man alle drei Fälle live.
           </aside>
         </section>
 
@@ -84,8 +110,17 @@ const x = d3.scaleLinear()
             <li>Alternative für große Datenmengen: <strong>Canvas</strong> / WebGL</li>
           </ul>
           <aside class="notes">
-            Faustregel: bis ~1000-5000 Elemente SVG, darüber Canvas.
-            SVG bleibt für die meisten Präsentations- und Report-Grafiken ideal.
+            Warum SVG und nicht einfach ein Bild oder Canvas? SVG ist vektorbasiert,
+            also auf jedem Beamer und Display gestochen scharf, egal wie weit gezoomt.
+            Entscheidender Vorteil: Jedes Rechteck, jeder Kreis ist ein echter DOM-Knoten.
+            Dadurch kann man per CSS stylen, Maus-Events (Hover, Klick) direkt dranhängen
+            und mit den Browser-Dev-Tools inspizieren. Genau das nutzen die Tooltips in
+            den folgenden Demos.
+            Die Kehrseite: Jedes Element kostet Speicher. Bei sehr vielen Elementen wird
+            das DOM träge. Faustregel: bis etwa 1000 bis 5000 Elemente SVG, darüber Canvas
+            oder WebGL (dann verliert man aber die einzelnen DOM-Knoten und muss Hit-Tests
+            selbst rechnen). Die Zoom-Demo gleich zeigt bewusst 2000 SVG-Kreise, um die
+            Grenze auszuloten, das läuft noch flüssig.
           </aside>
         </section>
       </section>
@@ -97,8 +132,13 @@ const x = d3.scaleLinear()
           <p class="muted">Die Klassiker: Live mit D3 gerendert</p>
           <p class="fragment">Balken · Linie · Streudiagramm · Donut</p>
           <aside class="notes">
-            Alle rendern beim Betreten der Folie live.
-            Daten liegen als lokale CSV-Dateien vor.
+            Überleitung: Jetzt die vier Brot-und-Butter-Diagramme, die man in 90 Prozent
+            aller Reports sieht. Selbst diese Standardfälle folgen in
+            D3 immer demselben Dreischritt, Skalen definieren, Daten binden, Formen zeichnen.
+            Wer dieses Muster einmal verstanden hat, kann alle vier lesen.
+            Alle Diagramme rendern live beim Betreten der Folie, inklusive Einblend-Animation.
+            Die Daten liegen als lokale CSV-Dateien vor, also komplett offline. Links steht
+            jeweils der gekürzte Kern-Code, rechts das Ergebnis.
           </aside>
         </section>
 
@@ -111,8 +151,18 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">Quelle: Statistisches Bundesamt (gerundet) · <code>data/bevoelkerung.csv</code></p>
           <aside class="notes">
-            Band-Skala für die Kategorien, lineare Skala für die Werte.
-            Achsen via d3.axisBottom / axisLeft. Balken aus einem rect pro Datenpunkt.
+            Oben d3.csv lädt die Datei asynchron und wandelt sie
+            mit d3.autoType automatisch in Zahlen um (sonst wäre alles Text).
+            Zwei Skalen: scaleBand ist die typische Balken-Skala, sie teilt die Breite in
+            gleich große Fächer, eins pro Bundesland, mit padding für die Lücken dazwischen.
+            scaleLinear für die Höhe, von 0 bis zum Maximum. Achtung Detail: Der Y-Range
+            geht von height nach 0, nicht umgekehrt, weil in SVG die Y-Achse nach UNTEN
+            zeigt. Oben ist 0, unten ist height. Das verwirrt am Anfang jeden.
+            Dann das Data-Join: selectAll("rect").data(data).join("rect") legt für jeden
+            Datenpunkt ein Rechteck an. y ist die Oberkante, die Höhe ist y(0) minus
+            y(wert), also der Abstand von der Nulllinie. In der echten Demo wächst jeder
+            Balken noch von unten herein, das ist eine Transition, die ich im Snippet
+            weggelassen habe. Hover zeigt den genauen Wert.
           </aside>
         </section>
 
@@ -125,8 +175,17 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">Normalwerte · <code>data/temperatur-berlin.csv</code></p>
           <aside class="notes">
-            d3.line() erzeugt den SVG-Pfad aus Punkten. Zeitlicher bzw. ordinaler
-            Verlauf auf der X-Achse, Temperatur auf Y. Punkt-Marker als Extra.
+            Der neue Baustein hier ist d3.line(), ein sogenannter Pfad-Generator.
+            Man sagt ihm mit .x() und .y(), wie aus einem Datenpunkt eine Pixel-Koordinate
+            wird, und ruft ihn dann mit dem ganzen Array auf. Heraus kommt EIN langer
+            SVG-Pfad-String, dieses "M10,20 L30,40 ..."-Format, das in das d-Attribut
+            eines einzelnen path-Elements wandert. Also: eine Linie = ein DOM-Element,
+            anders als beim Balken, wo jeder Wert ein eigenes Element ist.
+            curveMonotoneX glättet die Linie leicht, ohne über die Datenpunkte
+            hinauszuschießen, das ist bei Messwerten ehrlicher als eine wilde Spline-Kurve.
+            Auf der X-Achse scalePoint, weil die Monate diskrete Kategorien sind, keine
+            kontinuierliche Zeit. In der Live-Demo wird die Linie zusätzlich eingezeichnet,
+            per stroke-dasharray-Trick, und die Punkte sind eigene Kreise obendrauf.
           </aside>
         </section>
 
@@ -139,8 +198,16 @@ const x = d3.scaleLinear()
           </div>
           <p class="source"><code>data/laender-scatter.csv</code> · Hover für Details</p>
           <aside class="notes">
-            Drei Dimensionen in 2D: X, Y und Radius (scaleSqrt, damit Fläche proportional).
-            Fahrt mit der Maus über die Punkte für Tooltips.
+            Das Spannende am Scatterplot: Wir kodieren DREI Dimensionen in einer 2D-Fläche.
+            X ist das BIP pro Kopf, Y die Lebenserwartung, und der Radius der Punkte steht
+            für die Bevölkerungsgröße. So eine Blasen-Darstellung nennt man auch Bubble-Chart.
+            Wichtiges Detail im Code, das oft falsch gemacht wird: Für den Radius nutze ich
+            scaleSqrt, die Wurzel-Skala, NICHT scaleLinear. Grund: Das Auge nimmt die FLÄCHE
+            eines Kreises wahr, nicht den Radius. Fläche wächst quadratisch mit dem Radius.
+            Würde man den Radius linear zur Bevölkerung setzen, wirkten große Länder maßlos
+            übertrieben. scaleSqrt korrigiert das, sodass die Fläche proportional zum Wert ist.
+            Das ist ein klassischer Visualisierungs-Fehler, den D3 einem hier abnimmt.
+            Hover zeigt alle drei Werte pro Land, die Namen stehen über den Punkten.
           </aside>
         </section>
 
@@ -153,8 +220,17 @@ const x = d3.scaleLinear()
           </div>
           <p class="source"><code>data/energiemix.csv</code></p>
           <aside class="notes">
-            d3.pie() rechnet Werte in Winkel um, d3.arc() zeichnet die Segmente.
-            Donut statt Pie, weil Flächenvergleich über Winkel für das Auge leichter ist.
+            Hier arbeiten zwei Generatoren zusammen. d3.pie() ist KEIN Zeichner, sondern
+            ein Rechner: Es nimmt die Werte und berechnet für jedes Segment einen Start-
+            und einen End-Winkel, sodass die Summe 360 Grad ergibt. d3.arc() ist dann der
+            Zeichner, der aus diesen Winkeln plus innerem und äußerem Radius den gebogenen
+            Pfad macht. Diese Trennung, erst Layout rechnen, dann zeichnen, ist ein
+            wiederkehrendes D3-Muster, dasselbe sieht man gleich bei Sankey und Force.
+            innerRadius größer 0 macht aus dem Vollkreis einen Donut. Didaktischer Punkt,
+            den man ruhig ansprechen kann: Tortendiagramme sind umstritten, weil Menschen
+            Winkel schlecht vergleichen können. Der Donut mildert das etwas, und für reine
+            Verhältnis-Darstellung ("ein Drittel") funktioniert er gut. Bei vielen kleinen
+            Segmenten wäre ein Balkendiagramm die ehrlichere Wahl.
           </aside>
         </section>
       </section>
@@ -171,8 +247,13 @@ const x = d3.scaleLinear()
             <li><strong>Echtzeit</strong>-Datenströme</li>
           </ul>
           <aside class="notes">
-            Hier wird klar, warum man den Aufwand von D3 betreibt: Bewegung und
-            Interaktion erzählen Geschichten, die ein statisches Bild nicht kann.
+            Überleitung und Kernargument des Vortrags: Bis hierhin könnte man vieles auch
+            mit Chart.js machen. Ab jetzt wird klar, warum man den Mehraufwand von D3 betreibt.
+            Vier Fähigkeiten, die den Unterschied machen: Erstens sanfte Transitions, wenn
+            sich Daten ändern, das Auge kann der Bewegung folgen und versteht, was passiert.
+            Zweitens echte Interaktion, Hover, Zoom, Ziehen. Drittens Physik-Simulationen
+            für Netzwerke. Viertens Echtzeit-Datenströme. Die nächsten Folien zeigen jede
+            dieser Fähigkeiten mit einer anfassbaren Demo, bitte die Buttons wirklich klicken.
           </aside>
         </section>
 
@@ -189,8 +270,19 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">enter/update/exit mit <code>.transition().duration(750)</code></p>
           <aside class="notes">
-            Klickt die Buttons. Jedes rect merkt sich seine Position und
-            interpoliert dorthin. Das ist das Data-Join in Aktion.
+            Das ist die wichtigste Code-Folie des ganzen Vortrags, hier wird das Data-Join
+            von Folie 2 konkret. Erst "Neue Zufallsdaten" klicken, dann "Sortieren".
+            Code links erklären: Dieselbe Selektion bekommt per .data(data, d => d.key) neue
+            Daten. Das zweite Argument, die Key-Funktion, ist entscheidend: Sie sagt D3,
+            WELCHES Rechteck zu WELCHEM Datum gehört, über den Schlüssel, nicht über die
+            Reihenfolge. Dadurch weiß D3 beim Sortieren, dass Balken "K3" derselbe bleibt
+            und nur an eine neue Position gleiten muss.
+            Dann die drei Zweige von .join(): enter sind neue Balken, die von Höhe 0
+            hereinwachsen. update sind bestehende Balken, die zur neuen Position/Höhe
+            GLEITEN, das .transition(t) macht die Animation. exit sind überzählige Balken,
+            die auf Höhe 0 schrumpfen und sich dann selbst entfernen (.remove()).
+            Merksatz: enter = grün/neu, update = bleibt/bewegt sich, exit = weg. Ohne die
+            Key-Funktion würde D3 stur nach Index zuordnen und die Animation ergäbe keinen Sinn.
           </aside>
         </section>
 
@@ -206,8 +298,15 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">d3.zoom() auf 2000 Punkten</p>
           <aside class="notes">
-            d3.zoom() liefert Transformationen, die wir auf eine Gruppe anwenden.
-            Funktioniert mit Maus, Trackpad und Touch.
+            Der Trick im Code ist simpel und elegant: Alle
+            2000 Punkte liegen in EINER Gruppe, einem g-Element. d3.zoom() berechnet bei
+            jeder Interaktion eine Transformation (Verschiebung plus Skalierung) und liefert
+            sie im event.transform. Die schreiben wir einfach als transform-Attribut auf die
+            Gruppe, und der Browser transformiert alle 2000 Kinder auf einen Schlag mit.
+            Man bewegt also nicht 2000 Punkte einzeln, sondern nur den Container, das ist
+            performant. svg.call(zoom) hängt das Verhalten an, funktioniert automatisch mit
+            Maus, Trackpad und Touch. Das sind die 2000 SVG-Elemente aus dem SVG-vs-Canvas-
+            Hinweis von vorhin, man merkt, es läuft noch flüssig.
           </aside>
         </section>
       </section>
@@ -232,9 +331,13 @@ const x = d3.scaleLinear()
               <a href="https://pudding.cool" target="_blank">pudding.cool</a></li>
           </ul>
           <aside class="notes">
-            Diese Links brauchen Internet. Falls offline präsentiert wird:
-            vorher Screenshots machen. Die NYT nutzt D3 seit Jahren intensiv –
-            Mike Bostock war dort selbst Grafik-Redakteur.
+            D3 ist kein Spielzeug, sondern Produktionswerkzeug im
+            professionellen Datenjournalismus. Die New York Times ist das Paradebeispiel,
+            Mike Bostock, der D3-Erfinder, war dort selbst Grafik-Redakteur, deshalb die
+            enge Verbindung. Our World in Data visualisiert globale Entwicklungs- und
+            Klimadaten, viel davon D3-basiert. Der Bayerische Rundfunk (BR Data) ist ein
+            deutsches Beispiel für datengetriebene Recherche. Pudding macht visuelle Essays,
+            oft sehr verspielt, gut um die kreative Bandbreite zu zeigen.
           </aside>
         </section>
 
@@ -251,9 +354,15 @@ const x = d3.scaleLinear()
               <a href="https://github.com/d3/d3" target="_blank">github.com/d3/d3</a></li>
           </ul>
           <aside class="notes">
-            Die neue Doku (d3js.org seit 2023) ist deutlich besser als früher.
-            Observable ist die offizielle Plattform – dort kann man D3 live im Browser
-            ausprobieren, ohne lokales Setup.
+            Die offizielle Doku auf d3js.org wurde 2023 komplett neu gemacht und ist jetzt
+            deutlich zugänglicher als die berüchtigt knappe alte Version, mit "Getting Started"
+            und durchsuchbarer API-Referenz. Die Gallery auf Observable hat über 300
+            fertige, kommentierte Beispiele, die beste Fundgrube zum Abgucken.
+            Observable selbst ist die Plattform von Mike Bostock: ein Notebook-System, in dem
+            man D3 direkt im Browser schreibt und sofort das Ergebnis sieht, ohne lokales
+            Setup, ohne Server. Zum Lernen und Prototypen ideal. Empfehlung an die Gruppe:
+            Mit einem Gallery-Beispiel starten, es auf Observable forken und verändern,
+            so lernt man D3 am schnellsten.
           </aside>
         </section>
       </section>
@@ -264,6 +373,14 @@ const x = d3.scaleLinear()
           <h2>Besondere Darstellungsformen</h2>
           <p class="muted">Hier spielt D3 seine Stärke voll aus</p>
           <p class="fragment">Karte · Arc · Force-Graph · Sankey · Horizon · PSR B1919+21</p>
+          <aside class="notes">
+            Jetzt der Teil, den man mit Standard-Tools NICHT bekommt. Sechs Darstellungen,
+            von denen jede ein eigenes D3-Modul oder Plugin nutzt. Roter Faden: Alle bauen
+            auf denselben Grundprinzipien auf (Skalen, Generatoren, Data-Join), zeigen aber,
+            wie weit das Spektrum reicht, von Geo-Karten über Netzwerke bis zu
+            wissenschaftlichen Signaldaten. Man muss nicht jedes Detail erklären, der
+            Wow-Effekt und das Erkennen des gemeinsamen Musters sind das Ziel.
+          </aside>
         </section>
 
         <section data-chart="map">
@@ -275,8 +392,19 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">GeoJSON + d3.geoMercator · <code>data/germany-states.geojson</code></p>
           <aside class="notes">
-            Geo-Projektion bildet Länge/Breite auf Pixel ab. d3.geoPath zeichnet
-            die Pfade. Farbskala (sequentiell) kodiert die Einwohnerzahl.
+            Eine Choroplethen-Karte: Flächen eingefärbt nach einem Wert, hier Einwohner
+            je Bundesland. Code links: Wir laden GeoJSON, ein Standardformat, in dem jedes
+            Bundesland als Polygon aus Längen- und Breitengraden steht.
+            Der Kern ist die Projektion. Die Erde ist rund, der Bildschirm flach, also
+            braucht man eine Rechenvorschrift, die Kugel-Koordinaten auf Pixel abbildet,
+            das ist d3.geoMercator (dieselbe Projektion wie Google Maps). .fitSize passt
+            die Karte automatisch in unseren Bereich ein, kein manuelles Zentrieren nötig.
+            d3.geoPath ist dann wieder ein Pfad-Generator wie d3.line, nur für Geo-Formen:
+            Es macht aus jedem Bundesland-Polygon einen SVG-Pfad. Die Farbe kommt aus einer
+            scaleSequential mit einem eingebauten Farbverlauf (YlGnBu), die den Einwohnerwert
+            auf eine Farbe zwischen hell und dunkel mappt. Hover zeigt Name und Zahl.
+            Nebenbemerkung: Es gibt Dutzende Projektionen in d3-geo, Mercator verzerrt die
+            Fläche zu den Polen hin, für Deutschland aber unkritisch.
           </aside>
         </section>
 
@@ -289,8 +417,18 @@ const x = d3.scaleLinear()
           </div>
           <p class="source"><code>data/arc-network.json</code> · Hover hebt Verbindungen hervor</p>
           <aside class="notes">
-            Alle Knoten auf einer Achse, Beziehungen als Halbkreise darüber.
-            Gut, um Verbindungsmuster in einem Netzwerk kompakt zu zeigen.
+            Ein Arc-Diagramm ist eine platzsparende Art, ein Netzwerk zu zeigen: Alle Knoten
+            liegen auf EINER waagerechten Linie, jede Verbindung ist ein Halbkreis darüber.
+            Hier ein kleines Figuren-Netzwerk (wer kommt mit wem in einer Geschichte vor).
+            Code: scalePoint verteilt die Knoten gleichmäßig auf der Linie. Der interessante
+            Teil ist der Pfad jeder Verbindung, das A-Kommando im SVG-Pfad zeichnet einen
+            Kreisbogen. Der Radius ist der halbe Abstand der beiden Knoten, so entsteht genau
+            ein Halbkreis von einem Punkt zum anderen. Das ist reine Geometrie, kein spezielles
+            D3-Modul, zeigt schön, dass man mit etwas Mathe eigene Formen bauen kann.
+            Stärke des Arc-Diagramms: Man erkennt Muster, dicht verbundene Knoten, Brücken
+            zwischen Gruppen. Schwäche: Bei vielen Knoten wird die Reihenfolge auf der Linie
+            entscheidend und das Bild schnell unübersichtlich. In der Demo hebt Hover über
+            einem Knoten seine Verbindungen hervor.
           </aside>
         </section>
 
@@ -306,9 +444,23 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">d3.forceSimulation · Knoten ziehbar · <code>data/force-graph.json</code></p>
           <aside class="notes">
-            "Disjoint" = der Graph ist nicht zusammenhängend. forceCenter würde
-            die Komponenten zusammenziehen, daher nutzt man hier Positionskräfte
-            (forceX/forceY) plus forceManyBody. Knoten lassen sich ziehen.
+            Jetzt wird es dynamisch: ein kraftgerichteter Graph. Die Idee ist eine
+            Physik-Simulation, Knoten stoßen sich ab wie geladene Teilchen, Kanten wirken
+            wie Federn, die verbundene Knoten zusammenziehen. Das System pendelt sich in
+            ein Gleichgewicht ein, in dem die Struktur gut lesbar ist. Man programmiert
+            keine Positionen, man definiert Kräfte und lässt rechnen.
+            Code: d3.forceSimulation bekommt mehrere Kräfte. forceLink sind die Federn
+            entlang der Kanten, forceManyBody mit negativer Stärke ist die Abstoßung.
+            Der tick-Handler läuft bei JEDEM Simulationsschritt, etwa 60-mal pro Sekunde,
+            und schreibt die neu berechneten x/y-Werte auf die Kreise und Linien. Daher die
+            flüssige Bewegung.
+            Das Wort "Disjoint" ist der Clou und die typische Falle: Der Graph zerfällt in
+            mehrere nicht verbundene Cluster. Die übliche Kraft forceCenter würde ALLES zur
+            Mitte ziehen und die Cluster übereinanderstapeln. Deshalb nutze ich stattdessen
+            forceX und forceY als sanfte Kräfte Richtung Mittelpunkt, die halten die Gruppen
+            im Bild, ohne sie zu verschmelzen. Das ist genau der Unterschied zum
+            Standard-Beispiel. Demo: Knoten anfassen und ziehen, dann "Neu anordnen" klickt
+            die Simulation neu auf.
           </aside>
         </section>
 
@@ -321,8 +473,19 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">d3-sankey · Breite = Flussmenge · <code>data/sankey-energie.json</code></p>
           <aside class="notes">
-            Sankey zeigt Flüsse: Die Breite der Bänder ist proportional zur Menge.
-            Ideal für Energie-, Material- oder Nutzerflüsse. Nutzt das d3-sankey-Plugin.
+            Ein Sankey-Diagramm zeigt Flüsse: Etwas fließt von links nach rechts durch
+            Zwischenstufen, und die BREITE jedes Bandes ist proportional zur Menge. Hier:
+            Energieträger (Wind, Kohle, Gas) fließen in Strom und Wärme und von dort in die
+            Verbrauchssektoren. Man sieht sofort, wo die großen Ströme laufen.
+            Wichtig für die Einordnung: Sankey ist NICHT im Kern-D3, sondern ein separates
+            Plugin, d3-sankey, das ich extra eingebunden habe. Das Muster ist aber dasselbe
+            wie bei pie und force: Erst rechnet das Layout, sankey(graph) berechnet für jeden
+            Knoten die Box-Position und für jedes Band Dicke und Verlauf. Dann zeichnet man,
+            sankeyLinkHorizontal erzeugt die geschwungenen Pfade, Rechtecke die Knoten.
+            Man liefert nur Knoten und gewichtete Kanten, die ganze Verteilungsrechnung
+            nimmt einem das Plugin ab. Typische Einsätze: Energiebilanzen, Materialflüsse,
+            Budget-Aufteilung, oder im Web die User-Journey (wie Nutzer durch eine Seite
+            fließen). Hover hebt einen einzelnen Fluss hervor.
           </aside>
         </section>
 
@@ -338,9 +501,20 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">Gefaltete Flächen, farbkodierte Bänder · simulierter Datenstrom</p>
           <aside class="notes">
-            Horizon-Charts falten die Amplitude in Bänder und überlagern sie farblich.
-            So passen viele Zeitreihen übereinander. Hier mit simuliertem Echtzeit-Strom.
-            Start/Stop-Button steuert die Animation.
+            Das Problem, das ein Horizon-Chart löst: Man will viele Zeitreihen gleichzeitig
+            sehen, hat aber wenig vertikalen Platz. Beim normalen Liniendiagramm bräuchte
+            jede Reihe eine eigene hohe Zeile.
+            Die Idee, im Code als Kommentar markiert: Man "faltet" die Amplitude in mehrere
+            farbige Bänder. Statt den Ausschlag nach oben immer höher zu zeichnen, schneidet
+            man ihn in Stufen und stapelt diese übereinander in DERSELBEN flachen Zeile, je
+            dunkler die Farbe, desto höher der Wert. Im Code sieht man die Schleife über die
+            Bänder: Pro Band eine eigene Skala und ein d3.area, das nur den Teil des Signals
+            in diesem Band füllt. So wird jede Reihe sehr flach und trotzdem lesbar.
+            d3.area ist wie d3.line, füllt aber die Fläche zwischen einer Grundlinie (y0) und
+            der Kurve (y1). d3.interval treibt den Echtzeit-Strom an, alle 120 Millisekunden
+            ein neuer Wert, alte Werte wandern raus. So entsteht der Ticker-Effekt.
+            Einsatz in echt: Server-Monitoring, Börsenkurse, Sensordaten, überall wo viele
+            parallele Zeitreihen auf einen Blick müssen.
           </aside>
         </section>
 
@@ -353,10 +527,23 @@ const x = d3.scaleLinear()
           </div>
           <p class="source">Ridgeline aus 80 Radiopulsen · <code>data/pulsar.csv</code></p>
           <aside class="notes">
-            Der erste entdeckte Radiopulsar (1967, Jocelyn Bell Burnell).
-            Jede Zeile ist ein Puls, übereinandergestapelt mit Überlappung – berühmt
-            geworden durch das Cover von Joy Divisions "Unknown Pleasures".
-            Technisch: 80 überlappende Flächenpfade mit leichter Versetzung.
+            PSR B1919+21 ist der erste
+            jemals entdeckte Radiopulsar, ein rotierender Neutronenstern, der wie ein
+            Leuchtturm regelmäßige Radiopulse aussendet. Entdeckt 1967 von der damaligen
+            Doktorandin Jocelyn Bell Burnell in Cambridge. Diese Grafik wurde weltberühmt:
+            Sie ziert das Cover von Joy Divisions Album "Unknown Pleasures" von 1979, viele
+            kennen das Bild, ohne zu wissen, dass es echte astronomische Messdaten sind.
+            Diese Darstellung heißt Ridgeline- oder Joy-Division-Plot. Daten: eine CSV mit
+            80 Zeilen (je ein aufgezeichneter Puls) mal 300 Messpunkten. Im Code: Jede Zeile
+            wird ein d3.area, also eine gefüllte Kurve. Zwei Tricks machen den 3D-Effekt.
+            Erstens die z-Skala, die den Signalwert in eine Auslenkung nach OBEN übersetzt,
+            sodass Spitzen in die darüberliegende Zeile ragen und sich überlappen. Zweitens,
+            und das ist der eigentliche Kniff: Jede Fläche ist schwarz gefüllt, nicht nur die
+            Linie gezeichnet. Dadurch verdeckt eine vordere (untere) Kurve die Teile der
+            dahinterliegenden, es entsteht der Eindruck von Bergkämmen hintereinander.
+            Die Zeilen werden von oben nach unten leicht versetzt gestapelt. Reine
+            SVG-Pfade, kein 3D, nur geschickte Überlagerung, das finde ich die eleganteste
+            Demo dafür, wie weit man mit den D3-Grundbausteinen kommt.
           </aside>
         </section>
       </section>
@@ -374,9 +561,16 @@ const x = d3.scaleLinear()
         <p class="title-sub" style="margin-top:0.6em">Danke für die Aufmerksamkeit</p>
         <p class="title-hint">Fragen?</p>
         <aside class="notes">
-          Kernbotschaft: D3 kostet mehr Aufwand, gibt dafür volle Kontrolle.
-          Für Standard-Dashboards reichen oft Chart.js oder Plot – für maßgeschneiderte,
-          erzählerische Visualisierungen ist D3 konkurrenzlos.
+          D3 ist ein
+          Baukasten, kein Diagramm-Automat, es kostet mehr Aufwand und gibt dafür volle
+          Kontrolle. Egal ob
+          Balken oder Pulsar: Skalen definieren, Daten binden (Data-Join), Formen zeichnen.
+          Wer das verstanden hat, kann jedes der gezeigten Diagramme lesen.
+          Ehrliche Einordnung fürs Fazit: Für ein schnelles Standard-Dashboard sind Chart.js
+          oder D3-Plot oft die klügere Wahl, weniger Code. D3 lohnt sich, sobald es
+          maßgeschneidert, interaktiv oder erzählerisch werden soll, dann ist es konkurrenzlos.
+          Empfehlung zum Einstieg wiederholen: Observable-Gallery, ein Beispiel forken,
+          verändern, daraus lernen. Dann Überleitung zur Fragerunde.
         </aside>
       </section>
 

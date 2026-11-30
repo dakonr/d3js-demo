@@ -36,10 +36,56 @@ css/presentation.css    eigenes Styling
 js/charts-basic.js      Balken · Linie · Scatter · Donut
 js/charts-dynamic.js    Transitions/Data-Join · Zoom & Pan
 js/charts-special.js    Karte · Arc · Force · Sankey · Horizon · PSR B1919+21
+js/snippets.js          gekürzte Code-Beispiele für die Folien
+js/code-viewer.js       befüllt die Code-Spalte je Folie
 js/main.js              reveal.js-Init + Lazy-Rendering der Charts
+export-pdf.js           automatischer PDF-Export (Playwright)
 data/                   lokale Beispieldaten (CSV/JSON/GeoJSON)
 vendor/                 reveal.js, d3 v7, d3-sankey, topojson (offline)
 ```
+
+## PDF-Export
+
+Da die Diagramme erst beim Betreten einer Folie gerendert werden, muss der Export
+im `print-pdf`-Modus laufen (lädt alle Folien gleichzeitig und rendert alle Charts
+vorab). Zwei Wege:
+
+### Variante A: automatisch per Skript (empfohlen)
+
+Erzeugt `d3-praesentation.pdf` headless. Einmalig Playwright + Chromium bereitstellen:
+
+```bash
+npx playwright install chromium     # einmalig
+node export-pdf.js                  # erzeugt d3-praesentation.pdf
+```
+
+Optionen über Umgebungsvariablen:
+
+```bash
+OUT=folien.pdf PORT=9000 node export-pdf.js
+```
+
+Das Skript startet selbst einen kleinen Webserver, öffnet die Seite mit `?print-pdf`,
+wartet bis alle Charts gezeichnet sind und schreibt dann das PDF (1280×720, eine
+Folie pro Seite, mit Hintergründen).
+
+### Variante B: manuell im Browser (Chrome/Edge)
+
+1. Server starten: `python3 -m http.server 8777`
+2. Im Browser öffnen: `http://localhost:8777/index.html?print-pdf`
+   (das `?print-pdf` ist entscheidend – es rendert alle Charts auf einmal)
+3. Drucken (⌘P / Strg+P):
+   - Ziel: **Als PDF speichern**
+   - Layout: **Querformat**
+   - Ränder: **Keine**
+   - Hintergrundgrafiken: **aktivieren**
+4. Speichern.
+
+Nur Chromium-basierte Browser (Chrome, Edge) erzeugen hier zuverlässig das
+Folien-Layout. Firefox/Safari geben das Druckbild nicht identisch aus.
+
+Hinweis: Interaktive und animierte Folien (Zoom, Transitions, Horizon) werden im PDF
+als **Standbild** eingefroren – für ein statisches Handout genau richtig.
 
 ## Datenquellen (Beispieldaten)
 
