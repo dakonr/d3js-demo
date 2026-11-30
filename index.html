@@ -7,7 +7,7 @@
 
   <link rel="stylesheet" href="vendor/reveal/dist/reset.css" />
   <link rel="stylesheet" href="vendor/reveal/dist/reveal.css" />
-  <link rel="stylesheet" href="vendor/reveal/dist/theme-black.css" id="theme" />
+  <link rel="stylesheet" href="vendor/reveal/dist/theme-white.css" id="theme" />
   <link rel="stylesheet" href="vendor/reveal/plugin/highlight/monokai.css" />
   <link rel="stylesheet" href="css/presentation.css" />
 </head>
@@ -16,7 +16,7 @@
     <div class="slides">
 
       <!-- ============ 1. TITEL ============ -->
-      <section data-background-gradient="linear-gradient(135deg, #0b1b3a 0%, #122a52 60%, #1f3a6b 100%)">
+      <section data-background-gradient="linear-gradient(135deg, #00653f 0%, #00845B 55%, #1aa174 100%)">
         <h1 class="title-main">D3<span class="accent">.js</span></h1>
         <h3 class="title-sub">Data-Driven Documents</h3>
         <p class="title-meta">Datenvisualisierung & Visual Analytics - Daniel Konrad</p>
@@ -127,7 +127,7 @@ const x = d3.scaleLinear()
 
       <!-- ============ 3. STANDARD-CHARTS ============ -->
       <section>
-        <section data-background-color="#0e1726">
+        <section data-background-color="#00845B">
           <h2>Standard-Visualisierungen</h2>
           <p class="muted">Die Klassiker: Live mit D3 gerendert</p>
           <p class="fragment">Balken · Linie · Streudiagramm · Donut</p>
@@ -237,8 +237,8 @@ const x = d3.scaleLinear()
 
       <!-- ============ 4. DYNAMIK ============ -->
       <section>
-        <section data-background-color="#0e1726">
-          <h2>Was D3 <span class="accent">dynamisch</span> kann</h2>
+        <section data-background-color="#00845B">
+          <h2>Was D3 dynamisch kann</h2>
           <p class="muted">Der Unterschied zu statischen Chart-Libraries</p>
           <ul>
             <li>Sanfte <strong>Transitions</strong> bei Datenwechsel</li>
@@ -313,7 +313,7 @@ const x = d3.scaleLinear()
 
       <!-- ============ 5. DATA STORIES ============ -->
       <section>
-        <section data-background-color="#0e1726">
+        <section data-background-color="#00845B">
           <h2>Data Stories in freier Wildbahn</h2>
           <p class="muted">Öffentliche Seiten, die mit D3 gebaut wurden</p>
         </section>
@@ -369,7 +369,7 @@ const x = d3.scaleLinear()
 
       <!-- ============ 6. SPEZIAL-DIAGRAMME ============ -->
       <section>
-        <section data-background-gradient="linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%)">
+        <section data-background-gradient="linear-gradient(135deg, #004f33 0%, #00653f 100%)">
           <h2>Besondere Darstellungsformen</h2>
           <p class="muted">Hier spielt D3 seine Stärke voll aus</p>
           <p class="fragment">Karte · Arc · Force-Graph · Sankey · Horizon · PSR B1919+21</p>
@@ -549,7 +549,7 @@ const x = d3.scaleLinear()
       </section>
 
       <!-- ============ 7. ABSCHLUSS ============ -->
-      <section data-background-gradient="linear-gradient(135deg, #0b1b3a 0%, #1f3a6b 100%)">
+      <section data-background-gradient="linear-gradient(135deg, #00653f 0%, #00845B 100%)">
         <h2>Zusammenfassung</h2>
         <ul>
           <li>D3 = <strong>Baukasten</strong>, keine fertigen Charts</li>
@@ -584,6 +584,7 @@ const x = d3.scaleLinear()
   <script src="vendor/d3/d3-sankey.min.js"></script>
   <script src="vendor/d3/topojson-client.min.js"></script>
 
+  <script src="js/theme.js"></script>
   <script src="js/charts-basic.js"></script>
   <script src="js/charts-dynamic.js"></script>
   <script src="js/charts-special.js"></script>

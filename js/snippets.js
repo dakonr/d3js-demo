@@ -216,6 +216,7 @@ const area = d3.area().x((d, i) => x(i))
 svg.selectAll("g").data(rows).join("g")
   .attr("transform", (d, i) => \`translate(0,\${i * step})\`)
   .append("path")
-    .attr("fill", "#000")   // verdeckt Linien darunter -> 3D
+    .attr("fill", "#fff")   // verdeckt Linien darunter -> 3D
+    .attr("stroke", "#000")
     .attr("d", area);`,
 };

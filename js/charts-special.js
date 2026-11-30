@@ -56,7 +56,9 @@ window.D3Demo = window.D3Demo || {};
       const path = d3.geoPath().projection(projection);
 
       const color = d3
-        .scaleSequential(d3.interpolateYlGnBu)
+        .scaleSequential(
+          d3.interpolateRgb(D3Demo.theme.mint, D3Demo.theme.primaryDark)
+        )
         .domain([0, d3.max(Object.values(EINWOHNER))]);
 
       svg
@@ -67,11 +69,11 @@ window.D3Demo = window.D3Demo || {};
         .join("path")
         .attr("d", path)
         .attr("fill", (d) => color(EINWOHNER[d.properties.name] || 0))
-        .attr("stroke", "#0e1726")
+        .attr("stroke", "#ffffff")
         .attr("stroke-width", 0.8)
         .attr("opacity", 0)
         .on("mousemove", function (event, d) {
-          d3.select(this).attr("stroke", "#fff").attr("stroke-width", 2);
+          d3.select(this).attr("stroke", D3Demo.theme.ink).attr("stroke-width", 2);
           tooltip()
             .style("opacity", 1)
             .style("left", event.clientX + 14 + "px")
@@ -82,7 +84,7 @@ window.D3Demo = window.D3Demo || {};
             );
         })
         .on("mouseleave", function () {
-          d3.select(this).attr("stroke", "#0e1726").attr("stroke-width", 0.8);
+          d3.select(this).attr("stroke", "#ffffff").attr("stroke-width", 0.8);
           tooltip().style("opacity", 0);
         })
         .transition()
@@ -118,7 +120,7 @@ window.D3Demo = window.D3Demo || {};
         .domain(nodes.map((d) => d.id))
         .range([margin.left, w - margin.right]);
 
-      const color = d3.scaleOrdinal(d3.schemeTableau10);
+      const color = d3.scaleOrdinal(D3Demo.theme.categorical);
       const nodeById = new Map(nodes.map((d) => [d.id, d]));
 
       // Bögen
@@ -151,7 +153,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("cy", baseY)
         .attr("r", 6)
         .attr("fill", (d) => color(d.group))
-        .attr("stroke", "#0e1726")
+        .attr("stroke", "#ffffff")
         .attr("stroke-width", 1.5)
         .style("cursor", "pointer")
         .on("mouseenter", function (event, d) {
@@ -180,7 +182,7 @@ window.D3Demo = window.D3Demo || {};
         .data(nodes)
         .join("text")
         .attr("transform", (d) => `translate(${x(d.id)},${baseY + 14}) rotate(45)`)
-        .attr("fill", "#9fb3c8")
+        .attr("fill", D3Demo.theme.muted)
         .attr("font-size", "12px")
         .text((d) => d.id);
     });
@@ -206,11 +208,11 @@ window.D3Demo = window.D3Demo || {};
     d3.json(PATH + "force-graph.json").then(function (graph) {
       const nodes = graph.nodes.map((d) => Object.assign({}, d));
       const links = graph.links.map((d) => Object.assign({}, d));
-      const color = d3.scaleOrdinal(d3.schemeTableau10);
+      const color = d3.scaleOrdinal(D3Demo.theme.categorical);
 
       const link = svg
         .append("g")
-        .attr("stroke", "#5a7390")
+        .attr("stroke", "#9aa0a6")
         .attr("stroke-opacity", 0.6)
         .selectAll("line")
         .data(links)
@@ -224,7 +226,7 @@ window.D3Demo = window.D3Demo || {};
         .join("circle")
         .attr("r", 9)
         .attr("fill", (d) => color(d.group))
-        .attr("stroke", "#0e1726")
+        .attr("stroke", "#ffffff")
         .attr("stroke-width", 1.5)
         .style("cursor", "grab")
         .call(drag());
@@ -236,7 +238,7 @@ window.D3Demo = window.D3Demo || {};
         .selectAll("text")
         .data(nodes)
         .join("text")
-        .attr("fill", "#e8eef6")
+        .attr("fill", D3Demo.theme.ink)
         .attr("font-size", "10px")
         .attr("text-anchor", "middle")
         .attr("dy", "0.32em")
@@ -332,7 +334,7 @@ window.D3Demo = window.D3Demo || {};
         ]);
 
       const { nodes, links } = sankey(graph);
-      const color = d3.scaleOrdinal(d3.schemeTableau10);
+      const color = d3.scaleOrdinal(D3Demo.theme.categorical);
 
       // Links
       svg
@@ -369,7 +371,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("height", (d) => Math.max(1, d.y1 - d.y0))
         .attr("width", (d) => d.x1 - d.x0)
         .attr("fill", (d) => color(d.name))
-        .attr("stroke", "#0e1726");
+        .attr("stroke", "#ffffff");
 
       // Labels
       svg
@@ -381,7 +383,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("y", (d) => (d.y0 + d.y1) / 2)
         .attr("dy", "0.35em")
         .attr("text-anchor", (d) => (d.x0 < w / 2 ? "start" : "end"))
-        .attr("fill", "#e8eef6")
+        .attr("fill", D3Demo.theme.ink)
         .attr("font-size", "12px")
         .text((d) => d.name);
     });
@@ -509,7 +511,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("x", 8)
         .attr("y", 5 + r * rowH + rowH / 2)
         .attr("dy", "0.32em")
-        .attr("fill", "#9fb3c8")
+        .attr("fill", D3Demo.theme.muted)
         .attr("font-size", "11px")
         .text(labels[r]);
     });
@@ -549,7 +551,7 @@ window.D3Demo = window.D3Demo || {};
       .attr("viewBox", `0 0 ${w} ${h}`)
       .attr("width", w)
       .attr("height", h)
-      .style("background", "#000");
+      .style("background", "#ffffff");
 
     d3.text(PATH + "pulsar.csv").then(function (text) {
       // Jede Zeile = ein Puls, Spalten = Messpunkte
@@ -595,9 +597,9 @@ window.D3Demo = window.D3Demo || {};
         .join("g")
         .attr("transform", (d, i) => `translate(0,${margin.top + (i + 1) * step})`);
 
-      // schwarze Fläche verdeckt untenliegende Linien -> 3D-Effekt
+      // weiße Fläche verdeckt untenliegende Linien -> 3D-Effekt
       g.append("path")
-        .attr("fill", "#000")
+        .attr("fill", "#ffffff")
         .attr("d", area)
         .attr("opacity", 0)
         .transition()
@@ -607,7 +609,7 @@ window.D3Demo = window.D3Demo || {};
 
       g.append("path")
         .attr("fill", "none")
-        .attr("stroke", "#fff")
+        .attr("stroke", "#000000")
         .attr("stroke-width", 0.9)
         .attr("d", lineGen)
         .attr("opacity", 0)

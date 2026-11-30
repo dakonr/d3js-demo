@@ -94,7 +94,7 @@ window.D3Demo = window.D3Demo || {};
         .data(data)
         .join("text")
         .attr("text-anchor", "middle")
-        .attr("fill", "#e8eef6")
+        .attr("fill", D3Demo.theme.ink)
         .attr("font-size", "11px")
         .attr("font-weight", "700")
         .attr("x", (d) => x(d.land) + x.bandwidth() / 2)
@@ -243,7 +243,7 @@ window.D3Demo = window.D3Demo || {};
         .domain([0, d3.max(data, (d) => d.bevoelkerung_mio)])
         .range([4, 42]);
 
-      const color = d3.scaleOrdinal(d3.schemeTableau10);
+      const color = d3.scaleOrdinal(D3Demo.theme.categorical);
 
       svg
         .append("g")
@@ -253,8 +253,8 @@ window.D3Demo = window.D3Demo || {};
         .attr("cx", (d) => x(d.bip_pro_kopf))
         .attr("cy", (d) => y(d.lebenserwartung))
         .attr("fill", (d, i) => color(i))
-        .attr("fill-opacity", 0.7)
-        .attr("stroke", "#fff")
+        .attr("fill-opacity", 0.78)
+        .attr("stroke", D3Demo.theme.stroke)
         .attr("stroke-width", 1)
         .attr("r", 0)
         .on("mousemove", function (event, d) {
@@ -280,10 +280,10 @@ window.D3Demo = window.D3Demo || {};
         .join("text")
         .attr("class", "point-label")
         .attr("text-anchor", "middle")
-        .attr("fill", "#e8eef6")
+        .attr("fill", D3Demo.theme.ink)
         .attr("font-size", "11px")
         .attr("font-weight", "600")
-        .attr("stroke", "#0e1726")
+        .attr("stroke", "#ffffff")
         .attr("stroke-width", 3)
         .attr("paint-order", "stroke")
         .attr("x", (d) => x(d.bip_pro_kopf))
@@ -348,7 +348,7 @@ window.D3Demo = window.D3Demo || {};
       const color = d3
         .scaleOrdinal()
         .domain(data.map((d) => d.quelle))
-        .range(d3.schemeSet2);
+        .range(D3Demo.theme.categorical);
 
       const pie = d3
         .pie()
@@ -365,7 +365,7 @@ window.D3Demo = window.D3Demo || {};
         .data(pie(data))
         .join("path")
         .attr("fill", (d) => color(d.data.quelle))
-        .attr("stroke", "#0e1726")
+        .attr("stroke", "#ffffff")
         .attr("stroke-width", 2)
         .on("mousemove", function (event, d) {
           tooltip()
@@ -392,7 +392,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("class", "slice")
         .attr("transform", (d) => `translate(${arc.centroid(d)})`)
         .attr("text-anchor", "middle")
-        .attr("fill", "#0e1726")
+        .attr("fill", "#ffffff")
         .attr("font-weight", "700")
         .attr("opacity", 0);
 
@@ -416,7 +416,7 @@ window.D3Demo = window.D3Demo || {};
       g.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", "-0.1em")
-        .attr("fill", "#fff")
+        .attr("fill", D3Demo.theme.primary)
         .attr("font-size", "20px")
         .attr("font-weight", "800")
         .text("Strommix");
@@ -424,7 +424,7 @@ window.D3Demo = window.D3Demo || {};
       g.append("text")
         .attr("text-anchor", "middle")
         .attr("dy", "1.3em")
-        .attr("fill", "#9fb3c8")
+        .attr("fill", D3Demo.theme.muted)
         .attr("font-size", "12px")
         .text("Deutschland");
     });

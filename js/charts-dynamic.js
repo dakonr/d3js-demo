@@ -97,7 +97,7 @@ window.D3Demo = window.D3Demo || {};
             .append("text")
             .attr("class", "tlabel")
             .attr("text-anchor", "middle")
-            .attr("fill", "#e8eef6")
+            .attr("fill", D3Demo.theme.ink)
             .attr("font-size", "12px")
             .attr("x", (d) => x(d.key) + x.bandwidth() / 2)
             .attr("y", (d) => y(d.value) - 6)
@@ -188,7 +188,7 @@ window.D3Demo = window.D3Demo || {};
       cx: 60 + Math.random() * (w - 120),
       cy: 40 + Math.random() * (h - 80),
     }));
-    const color = d3.scaleOrdinal(d3.schemeTableau10);
+    const color = d3.scaleOrdinal(D3Demo.theme.categorical);
 
     const points = d3.range(2000).map((i) => {
       const c = i % clusters.length;
@@ -223,7 +223,7 @@ window.D3Demo = window.D3Demo || {};
       .append("text")
       .attr("x", 14)
       .attr("y", 24)
-      .attr("fill", "#9fb3c8")
+      .attr("fill", D3Demo.theme.muted)
       .attr("font-size", "13px")
       .text("Mausrad: Zoom · Ziehen: Verschieben");
   };
