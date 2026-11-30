@@ -104,7 +104,10 @@ const x = d3.scaleLinear()
         <section data-chart="bar">
           <h3>Balkendiagramm</h3>
           <p class="chart-caption">Einwohner der Bundesländer (in Mio.)</p>
-          <div id="chart-bar" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="bar"></code></pre></div>
+            <div id="chart-bar" class="chart-area"></div>
+          </div>
           <p class="source">Quelle: Statistisches Bundesamt (gerundet) · <code>data/bevoelkerung.csv</code></p>
           <aside class="notes">
             Band-Skala für die Kategorien, lineare Skala für die Werte.
@@ -115,7 +118,10 @@ const x = d3.scaleLinear()
         <section data-chart="line">
           <h3>Liniendiagramm</h3>
           <p class="chart-caption">Mittlere Monatstemperatur Berlin (°C)</p>
-          <div id="chart-line" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="line"></code></pre></div>
+            <div id="chart-line" class="chart-area"></div>
+          </div>
           <p class="source">Normalwerte · <code>data/temperatur-berlin.csv</code></p>
           <aside class="notes">
             d3.line() erzeugt den SVG-Pfad aus Punkten. Zeitlicher bzw. ordinaler
@@ -126,7 +132,10 @@ const x = d3.scaleLinear()
         <section data-chart="scatter">
           <h3>Streudiagramm (Scatterplot)</h3>
           <p class="chart-caption">BIP pro Kopf vs. Lebenserwartung · Punktgröße = Bevölkerung</p>
-          <div id="chart-scatter" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="scatter"></code></pre></div>
+            <div id="chart-scatter" class="chart-area"></div>
+          </div>
           <p class="source"><code>data/laender-scatter.csv</code> · Hover für Details</p>
           <aside class="notes">
             Drei Dimensionen in 2D: X, Y und Radius (scaleSqrt, damit Fläche proportional).
@@ -137,7 +146,10 @@ const x = d3.scaleLinear()
         <section data-chart="donut">
           <h3>Donut-Diagramm</h3>
           <p class="chart-caption">Strommix Deutschland (Anteil in %)</p>
-          <div id="chart-donut" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="donut"></code></pre></div>
+            <div id="chart-donut" class="chart-area"></div>
+          </div>
           <p class="source"><code>data/energiemix.csv</code></p>
           <aside class="notes">
             d3.pie() rechnet Werte in Winkel um, d3.arc() zeichnet die Segmente.
@@ -170,7 +182,10 @@ const x = d3.scaleLinear()
             <button class="demo-btn" data-action="transition-update">Neue Zufallsdaten</button>
             <button class="demo-btn" data-action="transition-sort">Sortieren</button>
           </div>
-          <div id="chart-transition" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="renderTransitionBars"></code></pre></div>
+            <div id="chart-transition" class="chart-area"></div>
+          </div>
           <p class="source">enter/update/exit mit <code>.transition().duration(750)</code></p>
           <aside class="notes">
             Klickt die Buttons. Jedes rect merkt sich seine Position und
@@ -184,7 +199,10 @@ const x = d3.scaleLinear()
           <div class="btn-row">
             <button class="demo-btn" data-action="zoom-reset">Zurücksetzen</button>
           </div>
-          <div id="chart-interactive" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="interactive"></code></pre></div>
+            <div id="chart-interactive" class="chart-area"></div>
+          </div>
           <p class="source">d3.zoom() auf 2000 Punkten</p>
           <aside class="notes">
             d3.zoom() liefert Transformationen, die wir auf eine Gruppe anwenden.
@@ -250,7 +268,10 @@ const x = d3.scaleLinear()
         <section data-chart="map">
           <h3>Choroplethen-Karte</h3>
           <p class="chart-caption">Deutschland – Einwohner je Bundesland</p>
-          <div id="chart-map" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="map"></code></pre></div>
+            <div id="chart-map" class="chart-area"></div>
+          </div>
           <p class="source">GeoJSON + d3.geoMercator · <code>data/germany-states.geojson</code></p>
           <aside class="notes">
             Geo-Projektion bildet Länge/Breite auf Pixel ab. d3.geoPath zeichnet
@@ -261,7 +282,10 @@ const x = d3.scaleLinear()
         <section data-chart="arc">
           <h3>Arc-Diagramm</h3>
           <p class="chart-caption">Figuren-Netzwerk als Bögen auf einer Linie</p>
-          <div id="chart-arc" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="arc"></code></pre></div>
+            <div id="chart-arc" class="chart-area"></div>
+          </div>
           <p class="source"><code>data/arc-network.json</code> · Hover hebt Verbindungen hervor</p>
           <aside class="notes">
             Alle Knoten auf einer Achse, Beziehungen als Halbkreise darüber.
@@ -275,7 +299,10 @@ const x = d3.scaleLinear()
           <div class="btn-row">
             <button class="demo-btn" data-action="force-reheat">Neu anordnen</button>
           </div>
-          <div id="chart-force" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="force"></code></pre></div>
+            <div id="chart-force" class="chart-area"></div>
+          </div>
           <p class="source">d3.forceSimulation · Knoten ziehbar · <code>data/force-graph.json</code></p>
           <aside class="notes">
             "Disjoint" = der Graph ist nicht zusammenhängend. forceCenter würde
@@ -287,7 +314,10 @@ const x = d3.scaleLinear()
         <section data-chart="sankey">
           <h3>Sankey-Diagramm</h3>
           <p class="chart-caption">Energiefluss: Quelle → Träger → Sektor</p>
-          <div id="chart-sankey" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="sankey"></code></pre></div>
+            <div id="chart-sankey" class="chart-area"></div>
+          </div>
           <p class="source">d3-sankey · Breite = Flussmenge · <code>data/sankey-energie.json</code></p>
           <aside class="notes">
             Sankey zeigt Flüsse: Die Breite der Bänder ist proportional zur Menge.
@@ -301,7 +331,10 @@ const x = d3.scaleLinear()
           <div class="btn-row">
             <button class="demo-btn" data-action="horizon-toggle">Start / Stop</button>
           </div>
-          <div id="chart-horizon" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="horizon"></code></pre></div>
+            <div id="chart-horizon" class="chart-area"></div>
+          </div>
           <p class="source">Gefaltete Flächen, farbkodierte Bänder · simulierter Datenstrom</p>
           <aside class="notes">
             Horizon-Charts falten die Amplitude in Bänder und überlagern sie farblich.
@@ -313,7 +346,10 @@ const x = d3.scaleLinear()
         <section data-chart="pulsar">
           <h3>PSR B1919+21</h3>
           <p class="chart-caption">Das "Joy Division"-Diagramm – echte Pulsar-Signale</p>
-          <div id="chart-pulsar" class="chart-area"></div>
+          <div class="split">
+            <div class="code-pane"><pre><code class="language-javascript" data-src="pulsar"></code></pre></div>
+            <div id="chart-pulsar" class="chart-area"></div>
+          </div>
           <p class="source">Ridgeline aus 80 Radiopulsen · <code>data/pulsar.csv</code></p>
           <aside class="notes">
             Der erste entdeckte Radiopulsar (1967, Jocelyn Bell Burnell).
@@ -355,6 +391,7 @@ const x = d3.scaleLinear()
   <script src="js/charts-basic.js"></script>
   <script src="js/charts-dynamic.js"></script>
   <script src="js/charts-special.js"></script>
+  <script src="js/code-viewer.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -310,7 +310,7 @@ window.D3Demo = window.D3Demo || {};
       .attr("height", h);
 
     d3.json(PATH + "sankey-energie.json").then(function (raw) {
-      // Namen → Indizes
+      // Namen -> Indizes
       const nodeNames = raw.nodes.map((d) => d.name);
       const index = new Map(nodeNames.map((n, i) => [n, i]));
       const graph = {
@@ -595,7 +595,7 @@ window.D3Demo = window.D3Demo || {};
         .join("g")
         .attr("transform", (d, i) => `translate(0,${margin.top + (i + 1) * step})`);
 
-      // schwarze Fläche verdeckt untenliegende Linien → 3D-Effekt
+      // schwarze Fläche verdeckt untenliegende Linien -> 3D-Effekt
       g.append("path")
         .attr("fill", "#000")
         .attr("d", area)

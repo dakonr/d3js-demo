@@ -129,6 +129,7 @@ window.D3Demo = window.D3Demo || {};
       .transition(t)
       .call(d3.axisBottom(x));
   }
+  D3Demo.renderTransitionBars = renderTransitionBars;
 
   D3Demo.transition = function () {
     const sel = "#chart-transition";

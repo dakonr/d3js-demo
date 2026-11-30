@@ -26,10 +26,9 @@
 
   function renderFor(slide) {
     if (!slide) return;
+    if (D3Demo.fillCode) D3Demo.fillCode(slide);
     const key = slide.getAttribute("data-chart");
     if (!key || !RENDERERS[key]) return;
-    // Immer neu rendern (Container wird in den Funktionen geleert),
-    // damit Animationen bei Rücksprung erneut laufen.
     RENDERERS[key]();
     rendered.add(key);
   }

@@ -425,7 +425,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("x", 0)
         .attr("dy", "-0.2em")
         .attr("font-size", "11px")
-        .text((d) => (d.data.anteil >= 4 ? d.data.quelle : ""));
+        .text((d) => (d.data.anteil >= 5 ? d.data.quelle : ""));
 
       labels
         .append("tspan")
@@ -433,7 +433,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("dy", "1.1em")
         .attr("font-size", "11px")
         .attr("font-weight", "800")
-        .text((d) => (d.data.anteil >= 4 ? d.data.anteil + " %" : ""));
+        .text((d) => (d.data.anteil >= 5 ? d.data.anteil + " %" : ""));
 
       labels.transition().delay(900).duration(400).attr("opacity", 1);
 
