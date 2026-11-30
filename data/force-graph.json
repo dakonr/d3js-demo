@@ -1,0 +1,182 @@
+{
+    "nodes": [
+        {
+            "id": "A0",
+            "group": 1
+        },
+        {
+            "id": "A1",
+            "group": 1
+        },
+        {
+            "id": "A2",
+            "group": 1
+        },
+        {
+            "id": "A3",
+            "group": 1
+        },
+        {
+            "id": "A4",
+            "group": 1
+        },
+        {
+            "id": "A5",
+            "group": 1
+        },
+        {
+            "id": "A6",
+            "group": 1
+        },
+        {
+            "id": "B0",
+            "group": 2
+        },
+        {
+            "id": "B1",
+            "group": 2
+        },
+        {
+            "id": "B2",
+            "group": 2
+        },
+        {
+            "id": "B3",
+            "group": 2
+        },
+        {
+            "id": "B4",
+            "group": 2
+        },
+        {
+            "id": "B5",
+            "group": 2
+        },
+        {
+            "id": "C0",
+            "group": 3
+        },
+        {
+            "id": "C1",
+            "group": 3
+        },
+        {
+            "id": "C2",
+            "group": 3
+        },
+        {
+            "id": "C3",
+            "group": 3
+        },
+        {
+            "id": "C4",
+            "group": 3
+        },
+        {
+            "id": "D0",
+            "group": 4
+        },
+        {
+            "id": "D1",
+            "group": 4
+        },
+        {
+            "id": "D2",
+            "group": 4
+        },
+        {
+            "id": "D3",
+            "group": 4
+        }
+    ],
+    "links": [
+        {
+            "source": "A1",
+            "target": "A0"
+        },
+        {
+            "source": "A2",
+            "target": "A0"
+        },
+        {
+            "source": "A3",
+            "target": "A2"
+        },
+        {
+            "source": "A4",
+            "target": "A2"
+        },
+        {
+            "source": "A5",
+            "target": "A0"
+        },
+        {
+            "source": "A6",
+            "target": "A1"
+        },
+        {
+            "source": "A0",
+            "target": "A6"
+        },
+        {
+            "source": "B1",
+            "target": "B0"
+        },
+        {
+            "source": "B2",
+            "target": "B1"
+        },
+        {
+            "source": "B3",
+            "target": "B0"
+        },
+        {
+            "source": "B4",
+            "target": "B0"
+        },
+        {
+            "source": "B5",
+            "target": "B2"
+        },
+        {
+            "source": "B0",
+            "target": "B5"
+        },
+        {
+            "source": "C1",
+            "target": "C0"
+        },
+        {
+            "source": "C2",
+            "target": "C0"
+        },
+        {
+            "source": "C3",
+            "target": "C1"
+        },
+        {
+            "source": "C4",
+            "target": "C0"
+        },
+        {
+            "source": "C0",
+            "target": "C4"
+        },
+        {
+            "source": "D1",
+            "target": "D0"
+        },
+        {
+            "source": "D2",
+            "target": "D1"
+        },
+        {
+            "source": "D3",
+            "target": "D2"
+        },
+        {
+            "source": "D0",
+            "target": "D3"
+        }
+    ]
+}

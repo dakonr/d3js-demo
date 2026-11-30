@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>D3.js – Datenvisualisierung im Browser</title>
+
+  <link rel="stylesheet" href="vendor/reveal/dist/reset.css" />
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css" />
+  <link rel="stylesheet" href="vendor/reveal/dist/theme-black.css" id="theme" />
+  <link rel="stylesheet" href="vendor/reveal/plugin/highlight/monokai.css" />
+  <link rel="stylesheet" href="css/presentation.css" />
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ============ 1. TITEL ============ -->
+      <section data-background-gradient="linear-gradient(135deg, #0b1b3a 0%, #122a52 60%, #1f3a6b 100%)">
+        <h1 class="title-main">D3<span class="accent">.js</span></h1>
+        <h3 class="title-sub">Daten in den Browser bringen</h3>
+        <p class="title-meta">Modul Datenvisualisierung & Visual Analytics · Data-Driven Documents</p>
+        <p class="title-hint">→ / Leertaste zum Blättern · <kbd>S</kbd> Speaker-Notes · <kbd>ESC</kbd> Übersicht</p>
+        <aside class="notes">
+          Jede Visualisierung wird live mit D3 gerendert. Kein Screenshot, echtes SVG.
+          Navigation mit Pfeiltasten. Mit ESC die Folienübersicht.
+        </aside>
+      </section>
+
+      <!-- ============ 2. WAS IST D3 ============ -->
+      <section>
+        <section>
+          <h2>Was ist D3.js?</h2>
+          <ul>
+            <li><strong>D</strong>ata-<strong>D</strong>riven <strong>D</strong>ocuments</li>
+            <li>JavaScript-Bibliothek von <em>Mike Bostock</em> (2011)</li>
+            <li>Bindet <strong>Daten an das DOM</strong> und leitet daraus SVG/HTML/Canvas ab</li>
+            <li>Kein fertiges Chart-Tool, sondern ein <strong>Baukasten</strong></li>
+          </ul>
+          <p class="fragment muted">→ Maximale Freiheit statt vorgefertigter Diagramme</p>
+          <aside class="notes">
+            D3 ist bewusst low-level. Man bekommt keine "barChart()"-Funktion,
+            sondern Bausteine: Skalen, Achsen, Selektionen, Übergänge.
+            Das macht die Lernkurve steiler, lässt aber viel Freiheit für individuelle Visualisierungen.
+          </aside>
+        </section>
+
+        <section>
+          <h2>Die drei Kernideen</h2>
+          <div class="two-col">
+            <div>
+              <h4>1 · Selektionen</h4>
+              <pre><code class="language-javascript" data-trim>
+d3.select("svg")
+  .selectAll("rect")
+  .data(daten)
+  .join("rect");
+              </code></pre>
+            </div>
+            <div>
+              <h4>2 · Skalen</h4>
+              <pre><code class="language-javascript" data-trim>
+const x = d3.scaleLinear()
+  .domain([0, 100])
+  .range([0, breite]);
+              </code></pre>
+            </div>
+          </div>
+          <h4>3 · Data-Join: <span class="muted">enter / update / exit</span></h4>
+          <p class="muted">Daten ↔ DOM-Elemente werden automatisch abgeglichen.</p>
+          <aside class="notes">
+            Das Data-Join ist das Herzstück. Mehr Elemente als DOM-Knoten? → enter.
+            Weniger? → exit. Gleich viele? → update. .join() fasst das seit D3 v5 zusammen.
+          </aside>
+        </section>
+
+        <section>
+          <h2>Warum SVG?</h2>
+          <ul>
+            <li><strong>Vektorbasiert</strong> – scharf auf jedem Display &amp; Beamer</li>
+            <li>Jedes Element ist ein <strong>DOM-Knoten</strong> → direkt styl- und event-fähig</li>
+            <li><strong>CSS-Transitions</strong> und D3-Animationen greifen nativ</li>
+            <li>Alternative für große Datenmengen: <strong>Canvas</strong> / WebGL</li>
+          </ul>
+          <aside class="notes">
+            Faustregel: bis ~1000-5000 Elemente SVG, darüber Canvas.
+            SVG bleibt für die meisten Präsentations- und Report-Grafiken ideal.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 3. STANDARD-CHARTS ============ -->
+      <section>
+        <section data-background-color="#0e1726">
+          <h2>Standard-Visualisierungen</h2>
+          <p class="muted">Die Klassiker: Live mit D3 gerendert</p>
+          <p class="fragment">Balken · Linie · Streudiagramm · Donut</p>
+          <aside class="notes">
+            Alle rendern beim Betreten der Folie live.
+            Daten liegen als lokale CSV-Dateien vor.
+          </aside>
+        </section>
+
+        <section data-chart="bar">
+          <h3>Balkendiagramm</h3>
+          <p class="chart-caption">Einwohner der Bundesländer (in Mio.)</p>
+          <div id="chart-bar" class="chart-area"></div>
+          <p class="source">Quelle: Statistisches Bundesamt (gerundet) · <code>data/bevoelkerung.csv</code></p>
+          <aside class="notes">
+            Band-Skala für die Kategorien, lineare Skala für die Werte.
+            Achsen via d3.axisBottom / axisLeft. Balken aus einem rect pro Datenpunkt.
+          </aside>
+        </section>
+
+        <section data-chart="line">
+          <h3>Liniendiagramm</h3>
+          <p class="chart-caption">Mittlere Monatstemperatur Berlin (°C)</p>
+          <div id="chart-line" class="chart-area"></div>
+          <p class="source">Normalwerte · <code>data/temperatur-berlin.csv</code></p>
+          <aside class="notes">
+            d3.line() erzeugt den SVG-Pfad aus Punkten. Zeitlicher bzw. ordinaler
+            Verlauf auf der X-Achse, Temperatur auf Y. Punkt-Marker als Extra.
+          </aside>
+        </section>
+
+        <section data-chart="scatter">
+          <h3>Streudiagramm (Scatterplot)</h3>
+          <p class="chart-caption">BIP pro Kopf vs. Lebenserwartung · Punktgröße = Bevölkerung</p>
+          <div id="chart-scatter" class="chart-area"></div>
+          <p class="source"><code>data/laender-scatter.csv</code> · Hover für Details</p>
+          <aside class="notes">
+            Drei Dimensionen in 2D: X, Y und Radius (scaleSqrt, damit Fläche proportional).
+            Fahrt mit der Maus über die Punkte für Tooltips.
+          </aside>
+        </section>
+
+        <section data-chart="donut">
+          <h3>Donut-Diagramm</h3>
+          <p class="chart-caption">Strommix Deutschland (Anteil in %)</p>
+          <div id="chart-donut" class="chart-area"></div>
+          <p class="source"><code>data/energiemix.csv</code></p>
+          <aside class="notes">
+            d3.pie() rechnet Werte in Winkel um, d3.arc() zeichnet die Segmente.
+            Donut statt Pie, weil Flächenvergleich über Winkel für das Auge leichter ist.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 4. DYNAMIK ============ -->
+      <section>
+        <section data-background-color="#0e1726">
+          <h2>Was D3 <span class="accent">dynamisch</span> kann</h2>
+          <p class="muted">Der Unterschied zu statischen Chart-Libraries</p>
+          <ul>
+            <li>Sanfte <strong>Transitions</strong> bei Datenwechsel</li>
+            <li><strong>Interaktion</strong>: Hover, Klick, Zoom, Drag</li>
+            <li>Physik-<strong>Simulationen</strong> (Force Layout)</li>
+            <li><strong>Echtzeit</strong>-Datenströme</li>
+          </ul>
+          <aside class="notes">
+            Hier wird klar, warum man den Aufwand von D3 betreibt: Bewegung und
+            Interaktion erzählen Geschichten, die ein statisches Bild nicht kann.
+          </aside>
+        </section>
+
+        <section data-chart="transition">
+          <h3>Transitions &amp; Data-Join</h3>
+          <p class="chart-caption">Gleiches Diagramm, wechselnde Daten – flüssig animiert</p>
+          <div class="btn-row">
+            <button class="demo-btn" data-action="transition-update">Neue Zufallsdaten</button>
+            <button class="demo-btn" data-action="transition-sort">Sortieren</button>
+          </div>
+          <div id="chart-transition" class="chart-area"></div>
+          <p class="source">enter/update/exit mit <code>.transition().duration(750)</code></p>
+          <aside class="notes">
+            Klickt die Buttons. Jedes rect merkt sich seine Position und
+            interpoliert dorthin. Das ist das Data-Join in Aktion.
+          </aside>
+        </section>
+
+        <section data-chart="interactive">
+          <h3>Interaktion: Zoom &amp; Pan</h3>
+          <p class="chart-caption">Mausrad zum Zoomen, Ziehen zum Verschieben</p>
+          <div class="btn-row">
+            <button class="demo-btn" data-action="zoom-reset">Zurücksetzen</button>
+          </div>
+          <div id="chart-interactive" class="chart-area"></div>
+          <p class="source">d3.zoom() auf 2000 Punkten</p>
+          <aside class="notes">
+            d3.zoom() liefert Transformationen, die wir auf eine Gruppe anwenden.
+            Funktioniert mit Maus, Trackpad und Touch.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 5. DATA STORIES ============ -->
+      <section>
+        <section data-background-color="#0e1726">
+          <h2>Data Stories in freier Wildbahn</h2>
+          <p class="muted">Öffentliche Seiten, die mit D3 gebaut wurden</p>
+        </section>
+
+        <section>
+          <h3>Bekannte Beispiele</h3>
+          <ul class="link-list">
+            <li><strong>The New York Times</strong> – interaktive Wahl- &amp; Klimagrafiken<br>
+              <a href="https://www.nytimes.com/interactive/2021/climate/extreme-summer-heat.html" target="_blank">nytimes.com/interactive</a></li>
+            <li><strong>Our World in Data</strong> – globale Entwicklungsdaten<br>
+              <a href="https://ourworldindata.org" target="_blank">ourworldindata.org</a></li>
+            <li><strong>Observable</strong> – D3-Gallery &amp; Notebooks<br>
+              <a href="https://observablehq.com/@d3/gallery" target="_blank">observablehq.com/@d3/gallery</a></li>
+            <li><strong>Pudding</strong> – visuelle Essays<br>
+              <a href="https://pudding.cool" target="_blank">pudding.cool</a></li>
+          </ul>
+          <aside class="notes">
+            Diese Links brauchen Internet. Falls offline präsentiert wird:
+            vorher Screenshots machen. Die NYT nutzt D3 seit Jahren intensiv –
+            Mike Bostock war dort selbst Grafik-Redakteur.
+          </aside>
+        </section>
+
+        <section>
+          <h3>Dokumentation &amp; Lernressourcen</h3>
+          <ul class="link-list">
+            <li>Offizielle Doku &amp; Getting Started<br>
+              <a href="https://d3js.org/getting-started" target="_blank">d3js.org/getting-started</a></li>
+            <li>API-Referenz<br>
+              <a href="https://d3js.org/api" target="_blank">d3js.org/api</a></li>
+            <li>Over 300 Beispiele (Gallery)<br>
+              <a href="https://observablehq.com/@d3/gallery" target="_blank">observablehq.com/@d3/gallery</a></li>
+            <li>Quellcode<br>
+              <a href="https://github.com/d3/d3" target="_blank">github.com/d3/d3</a></li>
+          </ul>
+          <aside class="notes">
+            Die neue Doku (d3js.org seit 2023) ist deutlich besser als früher.
+            Observable ist die offizielle Plattform – dort kann man D3 live im Browser
+            ausprobieren, ohne lokales Setup.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 6. SPEZIAL-DIAGRAMME ============ -->
+      <section>
+        <section data-background-gradient="linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 100%)">
+          <h2>Besondere Darstellungsformen</h2>
+          <p class="muted">Hier spielt D3 seine Stärke voll aus</p>
+          <p class="fragment">Karte · Arc · Force-Graph · Sankey · Horizon · PSR B1919+21</p>
+        </section>
+
+        <section data-chart="map">
+          <h3>Choroplethen-Karte</h3>
+          <p class="chart-caption">Deutschland – Einwohner je Bundesland</p>
+          <div id="chart-map" class="chart-area"></div>
+          <p class="source">GeoJSON + d3.geoMercator · <code>data/germany-states.geojson</code></p>
+          <aside class="notes">
+            Geo-Projektion bildet Länge/Breite auf Pixel ab. d3.geoPath zeichnet
+            die Pfade. Farbskala (sequentiell) kodiert die Einwohnerzahl.
+          </aside>
+        </section>
+
+        <section data-chart="arc">
+          <h3>Arc-Diagramm</h3>
+          <p class="chart-caption">Figuren-Netzwerk als Bögen auf einer Linie</p>
+          <div id="chart-arc" class="chart-area"></div>
+          <p class="source"><code>data/arc-network.json</code> · Hover hebt Verbindungen hervor</p>
+          <aside class="notes">
+            Alle Knoten auf einer Achse, Beziehungen als Halbkreise darüber.
+            Gut, um Verbindungsmuster in einem Netzwerk kompakt zu zeigen.
+          </aside>
+        </section>
+
+        <section data-chart="force">
+          <h3>Disjoint Force-Directed Graph</h3>
+          <p class="chart-caption">Mehrere getrennte Cluster · Physik-Simulation</p>
+          <div class="btn-row">
+            <button class="demo-btn" data-action="force-reheat">Neu anordnen</button>
+          </div>
+          <div id="chart-force" class="chart-area"></div>
+          <p class="source">d3.forceSimulation · Knoten ziehbar · <code>data/force-graph.json</code></p>
+          <aside class="notes">
+            "Disjoint" = der Graph ist nicht zusammenhängend. forceCenter würde
+            die Komponenten zusammenziehen, daher nutzt man hier Positionskräfte
+            (forceX/forceY) plus forceManyBody. Knoten lassen sich ziehen.
+          </aside>
+        </section>
+
+        <section data-chart="sankey">
+          <h3>Sankey-Diagramm</h3>
+          <p class="chart-caption">Energiefluss: Quelle → Träger → Sektor</p>
+          <div id="chart-sankey" class="chart-area"></div>
+          <p class="source">d3-sankey · Breite = Flussmenge · <code>data/sankey-energie.json</code></p>
+          <aside class="notes">
+            Sankey zeigt Flüsse: Die Breite der Bänder ist proportional zur Menge.
+            Ideal für Energie-, Material- oder Nutzerflüsse. Nutzt das d3-sankey-Plugin.
+          </aside>
+        </section>
+
+        <section data-chart="horizon">
+          <h3>Realtime Horizon-Diagramm</h3>
+          <p class="chart-caption">Mehrere Zeitreihen, platzsparend gestapelt – live</p>
+          <div class="btn-row">
+            <button class="demo-btn" data-action="horizon-toggle">Start / Stop</button>
+          </div>
+          <div id="chart-horizon" class="chart-area"></div>
+          <p class="source">Gefaltete Flächen, farbkodierte Bänder · simulierter Datenstrom</p>
+          <aside class="notes">
+            Horizon-Charts falten die Amplitude in Bänder und überlagern sie farblich.
+            So passen viele Zeitreihen übereinander. Hier mit simuliertem Echtzeit-Strom.
+            Start/Stop-Button steuert die Animation.
+          </aside>
+        </section>
+
+        <section data-chart="pulsar">
+          <h3>PSR B1919+21</h3>
+          <p class="chart-caption">Das "Joy Division"-Diagramm – echte Pulsar-Signale</p>
+          <div id="chart-pulsar" class="chart-area"></div>
+          <p class="source">Ridgeline aus 80 Radiopulsen · <code>data/pulsar.csv</code></p>
+          <aside class="notes">
+            Der erste entdeckte Radiopulsar (1967, Jocelyn Bell Burnell).
+            Jede Zeile ist ein Puls, übereinandergestapelt mit Überlappung – berühmt
+            geworden durch das Cover von Joy Divisions "Unknown Pleasures".
+            Technisch: 80 überlappende Flächenpfade mit leichter Versetzung.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 7. ABSCHLUSS ============ -->
+      <section data-background-gradient="linear-gradient(135deg, #0b1b3a 0%, #1f3a6b 100%)">
+        <h2>Zusammenfassung</h2>
+        <ul>
+          <li>D3 = <strong>Baukasten</strong>, keine fertigen Charts</li>
+          <li>Stärke: <strong>Interaktion, Animation, Individualität</strong></li>
+          <li>Standard-Diagramme schnell – Spezialformen nahezu grenzenlos</li>
+          <li>Einstieg über <a href="https://observablehq.com/@d3/gallery" target="_blank">Observable-Gallery</a></li>
+        </ul>
+        <p class="title-sub" style="margin-top:0.6em">Danke für die Aufmerksamkeit</p>
+        <p class="title-hint">Fragen?</p>
+        <aside class="notes">
+          Kernbotschaft: D3 kostet mehr Aufwand, gibt dafür volle Kontrolle.
+          Für Standard-Dashboards reichen oft Chart.js oder Plot – für maßgeschneiderte,
+          erzählerische Visualisierungen ist D3 konkurrenzlos.
+        </aside>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="vendor/reveal/dist/reveal.min.js"></script>
+  <script src="vendor/reveal/plugin/highlight/highlight.js"></script>
+  <script src="vendor/reveal/plugin/notes/notes.js"></script>
+  <script src="vendor/d3/d3.min.js"></script>
+  <script src="vendor/d3/d3-sankey.min.js"></script>
+  <script src="vendor/d3/topojson-client.min.js"></script>
+
+  <script src="js/charts-basic.js"></script>
+  <script src="js/charts-dynamic.js"></script>
+  <script src="js/charts-special.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

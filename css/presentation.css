@@ -1,0 +1,165 @@
+/* =========================================================
+   D3 Präsentation – eigenes Styling über reveal.js
+   ========================================================= */
+
+:root {
+  --accent: #4fc3f7;
+  --accent-2: #ffb74d;
+  --bg-panel: rgba(255, 255, 255, 0.04);
+  --grid: rgba(255, 255, 255, 0.12);
+  --ink: #e8eef6;
+  --muted: #9fb3c8;
+}
+
+.reveal {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: #fff;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.reveal section {
+  text-align: left;
+}
+
+.reveal section:has(> .title-main),
+.reveal section[data-background-gradient] {
+  text-align: center;
+}
+
+/* ---------- Titelfolie ---------- */
+.title-main {
+  font-size: 4.2em;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1;
+}
+.title-main .accent { color: var(--accent); }
+
+.title-sub {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0.2em 0 0;
+}
+.title-meta { color: var(--muted); margin-top: 0.8em; }
+.title-hint { color: var(--muted); font-size: 0.6em; margin-top: 1.5em; }
+.reveal kbd {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 0.9em;
+}
+
+.accent { color: var(--accent); }
+.muted { color: var(--muted); }
+
+/* ---------- Listen ---------- */
+.reveal ul { line-height: 1.5; }
+.reveal .link-list { list-style: none; margin-left: 0; }
+.reveal .link-list li { margin-bottom: 0.7em; }
+.reveal a { color: var(--accent); }
+.reveal a:hover { color: #fff; }
+
+/* ---------- Zwei-Spalten-Layout ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  margin-bottom: 0.6em;
+}
+.two-col h4 { color: var(--accent-2); margin-bottom: 0.3em; }
+.reveal pre { box-shadow: none; width: 100%; font-size: 0.5em; }
+.reveal pre code { border-radius: 8px; padding: 0.8em; max-height: none; }
+
+/* ---------- Chart-Bereich ---------- */
+.chart-caption {
+  color: var(--muted);
+  font-size: 0.7em;
+  margin: 0 0 0.3em;
+}
+.chart-area {
+  width: 100%;
+  height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-panel);
+  border: 1px solid var(--grid);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.chart-area svg { max-width: 100%; height: auto; display: block; }
+
+.source {
+  color: var(--muted);
+  font-size: 0.5em;
+  margin-top: 0.5em;
+}
+.source code,
+.reveal section p code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--accent-2);
+}
+
+/* ---------- Buttons ---------- */
+.btn-row {
+  display: flex;
+  gap: 0.6em;
+  margin-bottom: 0.5em;
+  flex-wrap: wrap;
+}
+.demo-btn {
+  background: var(--accent);
+  color: #06233a;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5em 1.1em;
+  font-size: 0.6em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+.demo-btn:hover { background: #81d4fa; transform: translateY(-1px); }
+.demo-btn:active { transform: translateY(0); }
+
+/* ---------- SVG-Elemente (D3) ---------- */
+.reveal .axis text { fill: var(--muted); font-size: 11px; }
+.reveal .axis line,
+.reveal .axis path { stroke: var(--grid); }
+.reveal .grid line { stroke: rgba(255, 255, 255, 0.06); }
+.reveal .grid path { stroke: none; }
+
+.bar { fill: var(--accent); }
+.bar:hover { fill: var(--accent-2); }
+
+.line-path { fill: none; stroke: var(--accent); stroke-width: 3; }
+.dot { fill: var(--accent-2); stroke: #06233a; stroke-width: 1.5; }
+
+.axis-label { fill: var(--muted); font-size: 12px; }
+
+/* ---------- Tooltip ---------- */
+#d3-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(10, 20, 35, 0.96);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  z-index: 1000;
+  max-width: 240px;
+}
+#d3-tooltip strong { color: var(--accent); }

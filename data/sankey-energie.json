@@ -1,0 +1,88 @@
+{
+    "nodes": [
+        {
+            "name": "Wind"
+        },
+        {
+            "name": "Solar"
+        },
+        {
+            "name": "Kohle"
+        },
+        {
+            "name": "Gas"
+        },
+        {
+            "name": "Strom"
+        },
+        {
+            "name": "Wärme"
+        },
+        {
+            "name": "Haushalte"
+        },
+        {
+            "name": "Industrie"
+        },
+        {
+            "name": "Verkehr"
+        }
+    ],
+    "links": [
+        {
+            "source": "Wind",
+            "target": "Strom",
+            "value": 120
+        },
+        {
+            "source": "Solar",
+            "target": "Strom",
+            "value": 60
+        },
+        {
+            "source": "Kohle",
+            "target": "Strom",
+            "value": 90
+        },
+        {
+            "source": "Kohle",
+            "target": "Wärme",
+            "value": 40
+        },
+        {
+            "source": "Gas",
+            "target": "Strom",
+            "value": 50
+        },
+        {
+            "source": "Gas",
+            "target": "Wärme",
+            "value": 70
+        },
+        {
+            "source": "Strom",
+            "target": "Haushalte",
+            "value": 130
+        },
+        {
+            "source": "Strom",
+            "target": "Industrie",
+            "value": 140
+        },
+        {
+            "source": "Strom",
+            "target": "Verkehr",
+            "value": 50
+        },
+        {
+            "source": "Wärme",
+            "target": "Haushalte",
+            "value": 70
+        },
+        {
+            "source": "Wärme",
+            "target": "Industrie",
+            "value": 40
+        }
+    ]
+}

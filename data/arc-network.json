@@ -1,0 +1,121 @@
+{
+    "nodes": [
+        {
+            "id": "Valjean",
+            "group": 1
+        },
+        {
+            "id": "Javert",
+            "group": 2
+        },
+        {
+            "id": "Fantine",
+            "group": 3
+        },
+        {
+            "id": "Cosette",
+            "group": 3
+        },
+        {
+            "id": "Marius",
+            "group": 4
+        },
+        {
+            "id": "Thénardier",
+            "group": 5
+        },
+        {
+            "id": "Éponine",
+            "group": 5
+        },
+        {
+            "id": "Enjolras",
+            "group": 4
+        },
+        {
+            "id": "Gavroche",
+            "group": 4
+        },
+        {
+            "id": "Bischof",
+            "group": 1
+        }
+    ],
+    "links": [
+        {
+            "source": "Valjean",
+            "target": "Javert",
+            "value": 8
+        },
+        {
+            "source": "Valjean",
+            "target": "Fantine",
+            "value": 5
+        },
+        {
+            "source": "Valjean",
+            "target": "Cosette",
+            "value": 9
+        },
+        {
+            "source": "Valjean",
+            "target": "Bischof",
+            "value": 4
+        },
+        {
+            "source": "Valjean",
+            "target": "Marius",
+            "value": 6
+        },
+        {
+            "source": "Fantine",
+            "target": "Cosette",
+            "value": 7
+        },
+        {
+            "source": "Cosette",
+            "target": "Marius",
+            "value": 8
+        },
+        {
+            "source": "Marius",
+            "target": "Enjolras",
+            "value": 5
+        },
+        {
+            "source": "Marius",
+            "target": "Éponine",
+            "value": 4
+        },
+        {
+            "source": "Enjolras",
+            "target": "Gavroche",
+            "value": 6
+        },
+        {
+            "source": "Thénardier",
+            "target": "Éponine",
+            "value": 7
+        },
+        {
+            "source": "Thénardier",
+            "target": "Javert",
+            "value": 3
+        },
+        {
+            "source": "Javert",
+            "target": "Marius",
+            "value": 2
+        },
+        {
+            "source": "Gavroche",
+            "target": "Thénardier",
+            "value": 2
+        },
+        {
+            "source": "Enjolras",
+            "target": "Gavroche",
+            "value": 3
+        }
+    ]
+}
