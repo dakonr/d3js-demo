@@ -63,18 +63,6 @@ window.D3Demo = window.D3Demo || {};
         .nice()
         .range([h - margin.bottom, margin.top]);
 
-      // Gitter
-      svg
-        .append("g")
-        .attr("class", "grid")
-        .attr("transform", `translate(${margin.left},0)`)
-        .call(
-          d3
-            .axisLeft(y)
-            .tickSize(-(w - margin.left - margin.right))
-            .tickFormat("")
-        );
-
       // Balken (animiert von unten)
       svg
         .append("g")
@@ -164,12 +152,6 @@ window.D3Demo = window.D3Demo || {};
         .domain([d3.min(data, (d) => d.temp) - 2, d3.max(data, (d) => d.temp) + 2])
         .nice()
         .range([h - margin.bottom, margin.top]);
-
-      svg
-        .append("g")
-        .attr("class", "grid")
-        .attr("transform", `translate(${margin.left},0)`)
-        .call(d3.axisLeft(y).tickSize(-(w - margin.left - margin.right)).tickFormat(""));
 
       const line = d3
         .line()
@@ -262,12 +244,6 @@ window.D3Demo = window.D3Demo || {};
         .range([4, 42]);
 
       const color = d3.scaleOrdinal(d3.schemeTableau10);
-
-      svg
-        .append("g")
-        .attr("class", "grid")
-        .attr("transform", `translate(0,${h - margin.bottom})`)
-        .call(d3.axisBottom(x).tickSize(-(h - margin.top - margin.bottom)).tickFormat(""));
 
       svg
         .append("g")
