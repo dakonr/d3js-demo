@@ -15,6 +15,9 @@ window.D3Demo = window.D3Demo || {};
   }
 
   function sourceOf(name) {
+    if (D3Demo.snippets && D3Demo.snippets[name]) {
+      return dedent(D3Demo.snippets[name]);
+    }
     const fn = D3Demo[name];
     if (typeof fn !== "function") return "// Quelle nicht gefunden: " + name;
     const raw = fn.toString();
