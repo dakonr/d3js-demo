@@ -241,7 +241,7 @@ window.D3Demo = window.D3Demo || {};
       const r = d3
         .scaleSqrt()
         .domain([0, d3.max(data, (d) => d.bevoelkerung_mio)])
-        .range([4, 42]);
+        .range([0, 42]);
 
       const color = d3.scaleOrdinal(D3Demo.theme.categorical);
 

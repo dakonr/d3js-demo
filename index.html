@@ -88,7 +88,7 @@ const x = d3.scaleLinear()
             wählt bewusst auch Elemente, die noch gar nicht existieren. Das klingt
             seltsam, ist aber der Trick für das Data-Join.
             ZWEITENS Scale: Eine Skala ist eine Funktion, die von der Daten-Welt
-            (domain, z.B. 0 bis 100 Einwohner) in die Pixel-Welt (range, z.B. 0 bis
+            (domain, z.B. Werte von 0 bis 100) in die Pixel-Welt (range, z.B. 0 bis
             500 Pixel) übersetzt. x(50) gibt dann die Pixel-Position für den Wert 50.
             Das ist der Kern fast jeder Positionierung in D3.
             DRITTENS Data-Join, das eigentliche Herzstück: D3 gleicht ein Daten-Array
@@ -205,7 +205,9 @@ const x = d3.scaleLinear()
             eines Kreises wahr, nicht den Radius. Fläche wächst quadratisch mit dem Radius.
             Würde man den Radius linear zur Bevölkerung setzen, wirkten große Länder maßlos
             übertrieben. scaleSqrt korrigiert das, sodass die Fläche proportional zum Wert ist.
-            Das ist ein klassischer Visualisierungs-Fehler, den D3 einem hier abnimmt.
+            Wichtig: Das gilt nur, wenn der Range bei 0 beginnt (range([0, 42])). Ein
+            Mindestradius wie range([4, 42]) wirkt harmlos, zerstört aber die Proportionalität.
+            Das ist ein klassischer Visualisierungs-Fehler, den man mit D3 bewusst vermeiden muss.
             Hover zeigt alle drei Werte pro Land, die Namen stehen über den Punkten.
           </aside>
         </section>
@@ -227,8 +229,10 @@ const x = d3.scaleLinear()
             wiederkehrendes D3-Muster, dasselbe sieht man gleich bei Sankey und Force.
             innerRadius größer 0 macht aus dem Vollkreis einen Donut. Didaktischer Punkt,
             den man ruhig ansprechen kann: Tortendiagramme sind umstritten, weil Menschen
-            Winkel schlecht vergleichen können. Der Donut mildert das etwas, und für reine
-            Verhältnis-Darstellung ("ein Drittel") funktioniert er gut. Bei vielen kleinen
+            Segmente schlechter vergleichen als Balkenlängen. Studien (Skau &amp; Kosara 2016)
+            zeigen, dass wir Torten eher über Fläche und Bogenlänge lesen als über den Winkel;
+            ein Donut ist dabei nicht genauer als eine Torte. Für grobe Teil-vom-Ganzen-Aussagen
+            ("ein Drittel") funktionieren beide gut. Bei vielen kleinen
             Segmenten wäre ein Balkendiagramm die ehrlichere Wahl.
           </aside>
         </section>
@@ -325,8 +329,8 @@ const x = d3.scaleLinear()
             <li><strong>Our World in Data:</strong> globale Entwicklungsdaten<br>
               <a href="https://ourworldindata.org" target="_blank">ourworldindata.org</a></li>
             <li><strong>Bayerischer Rundfunk:</strong> BR Data<br>
-              <a href="https://www.br.de/nachrichten/deutschland-welt/wahlkampf-im-netz-grosse-parteiausgaben-und-wenig-transparenz,UeZoduH" target="_blank">br.de/extra/br-data/</a></li>
-            <li><strong>Pudding:</strong> – visuelle Essays<br>
+              <a href="https://www.br.de/nachrichten/deutschland-welt/wahlkampf-im-netz-grosse-parteiausgaben-und-wenig-transparenz,UeZoduH" target="_blank">br.de/nachrichten (Wahlkampf im Netz)</a></li>
+            <li><strong>The Pudding:</strong> visuelle Essays<br>
               <a href="https://pudding.cool" target="_blank">pudding.cool</a></li>
           </ul>
           <aside class="notes">
@@ -334,8 +338,9 @@ const x = d3.scaleLinear()
             professionellen Datenjournalismus. Die New York Times ist das Paradebeispiel,
             Mike Bostock, der D3-Erfinder, war dort selbst Grafik-Redakteur, deshalb die
             enge Verbindung. Our World in Data visualisiert globale Entwicklungs- und
-            Klimadaten, viel davon D3-basiert. Der Bayerische Rundfunk (BR Data) ist ein
-            deutsches Beispiel für datengetriebene Recherche. Pudding macht visuelle Essays,
+            Klimadaten; deren Grapher ist eine React-Anwendung, die einzelne D3-Module
+            (Skalen, Formen, Geo) nutzt, also D3 als Baukasten statt als Komplettlösung. Der Bayerische Rundfunk (BR Data) ist ein
+            deutsches Beispiel für datengetriebene Recherche. The Pudding macht visuelle Essays,
             oft sehr verspielt, gut um die kreative Bandbreite zu zeigen.
           </aside>
         </section>
@@ -383,15 +388,19 @@ const x = d3.scaleLinear()
 
         <section data-chart="map">
           <h3>Choroplethen-Karte</h3>
-          <p class="chart-caption">Deutschland: Einwohner je Bundesland</p>
+          <p class="chart-caption">Deutschland: Bevölkerungsdichte (Einwohner je km²)</p>
           <div class="split">
             <div class="code-pane"><pre><code class="language-javascript" data-src="map"></code></pre></div>
             <div id="chart-map" class="chart-area"></div>
           </div>
-          <p class="source">GeoJSON + d3.geoMercator · <code>data/germany-states.geojson</code></p>
+          <p class="source">GeoJSON + d3.geoMercator · Log-Farbskala · <code>data/germany-states.geojson</code></p>
           <aside class="notes">
-            Eine Choroplethen-Karte: Flächen eingefärbt nach einem Wert, hier Einwohner
-            je Bundesland. Code links: Wir laden GeoJSON, ein Standardformat, in dem jedes
+            Eine Choroplethen-Karte: Flächen eingefärbt nach einem Wert, hier die
+            Bevölkerungsdichte. Wichtige Regel: Choroplethen immer mit NORMALISIERTEN Werten
+            (pro km², pro Kopf, in Prozent). Absolute Zahlen würden große Flächenländer
+            automatisch dominant wirken lassen und Stadtstaaten verschwinden lassen. Mit der
+            Dichte stechen jetzt Berlin, Hamburg und Bremen heraus, eine neue Aussage
+            gegenüber dem Balkendiagramm. Code links: Wir laden GeoJSON, ein Standardformat, in dem jedes
             Bundesland als Polygon aus Längen- und Breitengraden steht.
             Der Kern ist die Projektion. Die Erde ist rund, der Bildschirm flach, also
             braucht man eine Rechenvorschrift, die Kugel-Koordinaten auf Pixel abbildet,
@@ -399,8 +408,10 @@ const x = d3.scaleLinear()
             die Karte automatisch in unseren Bereich ein, kein manuelles Zentrieren nötig.
             d3.geoPath ist dann wieder ein Pfad-Generator wie d3.line, nur für Geo-Formen:
             Es macht aus jedem Bundesland-Polygon einen SVG-Pfad. Die Farbe kommt aus einer
-            scaleSequential mit einem eingebauten Farbverlauf (YlGnBu), die den Einwohnerwert
-            auf eine Farbe zwischen hell und dunkel mappt. Hover zeigt Name und Zahl.
+            scaleSequentialLog, die per interpolateRgb zwischen hellem Mint und dunklem Grün
+            verläuft. Logarithmisch, weil die Dichte von etwa 70 (Mecklenburg-Vorpommern) bis
+            über 4000 (Berlin) reicht, linear wären alle Flächenländer fast gleich hell.
+            Hover zeigt Dichte und Einwohnerzahl.
             Nebenbemerkung: Es gibt Dutzende Projektionen in d3-geo, Mercator verzerrt die
             Fläche zu den Polen hin, für Deutschland aber unkritisch.
           </aside>
@@ -453,9 +464,11 @@ const x = d3.scaleLinear()
             und schreibt die neu berechneten x/y-Werte auf die Kreise und Linien. Daher die
             flüssige Bewegung.
             Das Wort "Disjoint" ist der Clou und die typische Falle: Der Graph zerfällt in
-            mehrere nicht verbundene Cluster. Die übliche Kraft forceCenter würde ALLES zur
-            Mitte ziehen und die Cluster übereinanderstapeln. Deshalb nutze ich stattdessen
-            forceX und forceY als sanfte Kräfte Richtung Mittelpunkt, die halten die Gruppen
+            mehrere nicht verbundene Cluster. Zwischen den Clustern gibt es keine Federn, nur
+            die Abstoßung, also treiben sie immer weiter auseinander und fliegen aus dem Bild.
+            forceCenter hilft dagegen nicht, weil es nur den gemeinsamen Schwerpunkt aller
+            Knoten verschiebt und keinen einzelnen Knoten anzieht. Deshalb nutze ich forceX
+            und forceY: Sie ziehen JEDEN Knoten sanft Richtung Mitte und halten so die Gruppen
             im Bild, ohne sie zu verschmelzen. Das ist genau der Unterschied zum
             Standard-Beispiel. Demo: Knoten anfassen und ziehen, dann "Neu anordnen" klickt
             die Simulation neu auf.
@@ -536,8 +549,8 @@ const x = d3.scaleLinear()
             wird ein d3.area, also eine gefüllte Kurve. Zwei Tricks machen den 3D-Effekt.
             Erstens die z-Skala, die den Signalwert in eine Auslenkung nach OBEN übersetzt,
             sodass Spitzen in die darüberliegende Zeile ragen und sich überlappen. Zweitens,
-            und das ist der eigentliche Kniff: Jede Fläche ist schwarz gefüllt, nicht nur die
-            Linie gezeichnet. Dadurch verdeckt eine vordere (untere) Kurve die Teile der
+            und das ist der eigentliche Kniff: Jede Fläche ist deckend gefüllt (hier weiß mit
+            schwarzer Linie, auf dem Plattencover umgekehrt), nicht nur die Linie gezeichnet. Dadurch verdeckt eine vordere (untere) Kurve die Teile der
             dahinterliegenden, es entsteht der Eindruck von Bergkämmen hintereinander.
             Die Zeilen werden von oben nach unten leicht versetzt gestapelt. Reine
             SVG-Pfade, kein 3D, nur geschickte Überlagerung, das finde ich die eleganteste
@@ -565,7 +578,7 @@ const x = d3.scaleLinear()
           Balken oder Pulsar: Skalen definieren, Daten binden (Data-Join), Formen zeichnen.
           Wer das verstanden hat, kann jedes der gezeigten Diagramme lesen.
           Ehrliche Einordnung fürs Fazit: Für ein schnelles Standard-Dashboard sind Chart.js
-          oder D3-Plot oft die klügere Wahl, weniger Code. D3 lohnt sich, sobald es
+          oder Observable Plot (vom D3-Team) oft die klügere Wahl, weniger Code. D3 lohnt sich, sobald es
           maßgeschneidert, interaktiv oder erzählerisch werden soll, dann ist es konkurrenzlos.
           Empfehlung zum Einstieg wiederholen: Observable-Gallery, ein Beispiel forken,
           verändern, daraus lernen. Dann Überleitung zur Fragerunde.

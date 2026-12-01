@@ -48,7 +48,7 @@ const y = d3.scaleLinear()
 // Fläche proportional zur Bevölkerung -> scaleSqrt
 const r = d3.scaleSqrt()
   .domain([0, d3.max(data, d => d.bevoelkerung_mio)])
-  .range([4, 42]);
+  .range([0, 42]);   // 0 -> 0: Fläche ~ Wert
 
 svg.selectAll("circle")
   .data(data)
@@ -112,14 +112,15 @@ svg.call(zoom);   // Maus/Trackpad/Touch`,
 const projection = d3.geoMercator().fitSize([width, height], geo);
 const path = d3.geoPath().projection(projection);
 
-const color = d3.scaleSequential(d3.interpolateYlGnBu)
-  .domain([0, d3.max(Object.values(einwohner))]);
+// Choropleth: normalisierter Wert (Einwohner je km²), nicht absolut
+const color = d3.scaleSequentialLog(d3.interpolateRgb("#D7F3EC", "#006847"))
+  .domain(d3.extent(Object.values(dichte)));
 
 svg.selectAll("path")
   .data(geo.features)
   .join("path")
     .attr("d", path)
-    .attr("fill", d => color(einwohner[d.properties.name]));`,
+    .attr("fill", d => color(dichte[d.properties.name]));`,
 
   arc: `const { nodes, links } = await d3.json("arc-network.json");
 
@@ -143,8 +144,8 @@ svg.selectAll("circle").data(nodes).join("circle")
 
   force: `const { nodes, links } = await d3.json("force-graph.json");
 
-// "Disjoint": KEIN forceCenter (würde Cluster zusammenziehen),
-// stattdessen forceX/forceY als sanfte Positionskräfte.
+// "Disjoint": Abstoßung treibt unverbundene Cluster auseinander
+// -> forceX/forceY ziehen jeden Knoten sanft zur Mitte zurück.
 const sim = d3.forceSimulation(nodes)
   .force("link", d3.forceLink(links).id(d => d.id).distance(45))
   .force("charge", d3.forceManyBody().strength(-180))

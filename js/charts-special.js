@@ -36,6 +36,23 @@ window.D3Demo = window.D3Demo || {};
     "Schleswig-Holstein": 2.95, Thüringen: 2.11,
   };
 
+  // Fläche je Bundesland (km², Statistisches Bundesamt, gerundet)
+  const FLAECHE_KM2 = {
+    "Baden-Württemberg": 35748, Bayern: 70542, Berlin: 891, Brandenburg: 29654,
+    Bremen: 420, Hamburg: 755, Hessen: 21116, "Mecklenburg-Vorpommern": 23295,
+    Niedersachsen: 47710, "Nordrhein-Westfalen": 34113, "Rheinland-Pfalz": 19858,
+    Saarland: 2571, Sachsen: 18450, "Sachsen-Anhalt": 20459,
+    "Schleswig-Holstein": 15804, Thüringen: 16202,
+  };
+
+  // Choroplethen brauchen normalisierte Werte -> Einwohner je km²
+  const DICHTE = Object.fromEntries(
+    Object.keys(EINWOHNER).map((k) => [
+      k,
+      Math.round((EINWOHNER[k] * 1e6) / FLAECHE_KM2[k]),
+    ])
+  );
+
   // =======================================================
   // 1) CHOROPLETHEN-KARTE
   // =======================================================
@@ -55,11 +72,12 @@ window.D3Demo = window.D3Demo || {};
       const projection = d3.geoMercator().fitSize([w - 20, h - 20], geo);
       const path = d3.geoPath().projection(projection);
 
+      // Log-Skala: Dichte reicht von ~70 (MV) bis ~4200 (Berlin)
       const color = d3
-        .scaleSequential(
+        .scaleSequentialLog(
           d3.interpolateRgb(D3Demo.theme.mint, D3Demo.theme.primaryDark)
         )
-        .domain([0, d3.max(Object.values(EINWOHNER))]);
+        .domain(d3.extent(Object.values(DICHTE)));
 
       svg
         .append("g")
@@ -68,7 +86,7 @@ window.D3Demo = window.D3Demo || {};
         .data(geo.features)
         .join("path")
         .attr("d", path)
-        .attr("fill", (d) => color(EINWOHNER[d.properties.name] || 0))
+        .attr("fill", (d) => color(DICHTE[d.properties.name]))
         .attr("stroke", "#ffffff")
         .attr("stroke-width", 0.8)
         .attr("opacity", 0)
@@ -80,7 +98,7 @@ window.D3Demo = window.D3Demo || {};
             .style("top", event.clientY - 10 + "px")
             .html(
               `<strong>${d.properties.name}</strong><br>` +
-                `${EINWOHNER[d.properties.name] || "–"} Mio. Einwohner`
+                `${DICHTE[d.properties.name].toLocaleString("de-DE")} Einw./km² · ${EINWOHNER[d.properties.name]} Mio. Einwohner`
             );
         })
         .on("mouseleave", function () {
@@ -245,7 +263,7 @@ window.D3Demo = window.D3Demo || {};
         .attr("pointer-events", "none")
         .text((d) => d.id);
 
-      // Disjoint: KEIN forceCenter, stattdessen forceX/forceY
+      // Disjoint: forceX/forceY halten unverbundene Cluster im Bild
       forceSim = d3
         .forceSimulation(nodes)
         .force(
