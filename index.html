@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,6 +12,7 @@
   <link rel="stylesheet" href="vendor/reveal/plugin/highlight/monokai.css" />
   <link rel="stylesheet" href="css/presentation.css" />
 </head>
+
 <body>
   <div class="reveal">
     <div class="slides">
@@ -20,17 +22,18 @@
         <h1 class="title-main">D3<span class="accent">.js</span></h1>
         <h3 class="title-sub">Data-Driven Documents</h3>
         <p class="title-meta">Datenvisualisierung & Visual Analytics - Daniel Konrad</p>
-        <p class="title-hint">→ / Leertaste zum Blättern · <kbd>S</kbd> Speaker-Notes · <kbd>ESC</kbd> Übersicht · <a href="https://daniel-konrad.com/d3js-demo" target="_blank">Interaktive Demo</a></p>
-          <aside class="notes">
-            Diese Präsentation ist selbst eine D3-Demo:
-            Jede Visualisierung wird live im Browser mit D3 gerendert, kein Screenshot,
-            sondern echtes SVG, das ihr im Entwickler-Tools-Inspektor aufklappen könntet.
-            Ablauf kurz ankündigen: erst was D3 ist und die drei Kernideen, dann die
-            Standard-Diagramme, danach was D3 dynamisch kann, reale Data Stories und zum
-            Schluss sechs besondere Darstellungsformen.
-            Auf jeder Diagramm-Folie steht links der
-            zugehörige Kern-Code, rechts die daraus entstandene Grafik.
-          </aside>
+        <p class="title-hint">→ / Leertaste zum Blättern · <kbd>S</kbd> Speaker-Notes · <kbd>ESC</kbd> Übersicht · <a
+            href="https://daniel-konrad.com/d3js-demo" target="_blank">Interaktive Demo</a></p>
+        <aside class="notes">
+          Diese Präsentation ist selbst eine D3-Demo:
+          Jede Visualisierung wird live im Browser mit D3 gerendert, kein Screenshot,
+          sondern echtes SVG, das ihr im Entwickler-Tools-Inspektor aufklappen könntet.
+          Ablauf kurz ankündigen: erst was D3 ist und die drei Kernideen, dann die
+          Standard-Diagramme, danach was D3 dynamisch kann, reale Data Stories und zum
+          Schluss sechs besondere Darstellungsformen.
+          Auf jeder Diagramm-Folie steht links der
+          zugehörige Kern-Code, rechts die daraus entstandene Grafik.
+        </aside>
       </section>
 
       <!-- ============ 2. WAS IST D3 ============ -->
@@ -145,7 +148,9 @@ const x = d3.scaleLinear()
           <h3>Balkendiagramm</h3>
           <p class="chart-caption">Einwohner der Bundesländer (in Mio.)</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="bar"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="bar"></code></pre>
+            </div>
             <div id="chart-bar" class="chart-area"></div>
           </div>
           <p class="source">Quelle: Statistisches Bundesamt (gerundet) · <code>data/bevoelkerung.csv</code></p>
@@ -169,7 +174,9 @@ const x = d3.scaleLinear()
           <h3>Liniendiagramm</h3>
           <p class="chart-caption">Mittlere Monatstemperatur Berlin (°C)</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="line"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="line"></code></pre>
+            </div>
             <div id="chart-line" class="chart-area"></div>
           </div>
           <p class="source">Normalwerte · <code>data/temperatur-berlin.csv</code></p>
@@ -192,7 +199,9 @@ const x = d3.scaleLinear()
           <h3>Streudiagramm (Scatterplot)</h3>
           <p class="chart-caption">BIP pro Kopf vs. Lebenserwartung · Punktgröße = Bevölkerung</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="scatter"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="scatter"></code></pre>
+            </div>
             <div id="chart-scatter" class="chart-area"></div>
           </div>
           <p class="source"><code>data/laender-scatter.csv</code> · Hover für Details</p>
@@ -216,7 +225,9 @@ const x = d3.scaleLinear()
           <h3>Donut-Diagramm</h3>
           <p class="chart-caption">Strommix Deutschland (Anteil in %)</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="donut"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="donut"></code></pre>
+            </div>
             <div id="chart-donut" class="chart-area"></div>
           </div>
           <p class="source"><code>data/energiemix.csv</code></p>
@@ -268,7 +279,9 @@ const x = d3.scaleLinear()
             <button class="demo-btn" data-action="transition-sort">Sortieren</button>
           </div>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="renderTransitionBars"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="renderTransitionBars"></code></pre>
+            </div>
             <div id="chart-transition" class="chart-area"></div>
           </div>
           <p class="source">enter/update/exit mit <code>.transition().duration(750)</code></p>
@@ -296,7 +309,9 @@ const x = d3.scaleLinear()
             <button class="demo-btn" data-action="zoom-reset">Zurücksetzen</button>
           </div>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="interactive"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="interactive"></code></pre>
+            </div>
             <div id="chart-interactive" class="chart-area"></div>
           </div>
           <p class="source">d3.zoom() auf 2000 Punkten</p>
@@ -314,64 +329,7 @@ const x = d3.scaleLinear()
         </section>
       </section>
 
-      <!-- ============ 5. DATA STORIES ============ -->
-      <section>
-        <section data-background-color="#00845B">
-          <h2>Data Stories in freier Wildbahn</h2>
-          <p class="muted">Öffentliche Seiten, die mit D3 gebaut wurden</p>
-        </section>
-
-        <section>
-          <h3>Bekannte Beispiele</h3>
-          <ul class="link-list">
-            <li><strong>The New York Times:</strong> interaktive Wahl- &amp; Klimagrafiken<br>
-              <a href="https://www.nytimes.com/interactive/2021/climate/extreme-summer-heat.html" target="_blank">nytimes.com/interactive</a></li>
-            <li><strong>Our World in Data:</strong> globale Entwicklungsdaten<br>
-              <a href="https://ourworldindata.org" target="_blank">ourworldindata.org</a></li>
-            <li><strong>Bayerischer Rundfunk:</strong> BR Data<br>
-              <a href="https://www.br.de/nachrichten/deutschland-welt/wahlkampf-im-netz-grosse-parteiausgaben-und-wenig-transparenz,UeZoduH" target="_blank">br.de/nachrichten (Wahlkampf im Netz)</a></li>
-            <li><strong>The Pudding:</strong> visuelle Essays<br>
-              <a href="https://pudding.cool" target="_blank">pudding.cool</a></li>
-          </ul>
-          <aside class="notes">
-            D3 ist kein Spielzeug, sondern Produktionswerkzeug im
-            professionellen Datenjournalismus. Die New York Times ist das Paradebeispiel,
-            Mike Bostock, der D3-Erfinder, war dort selbst Grafik-Redakteur, deshalb die
-            enge Verbindung. Our World in Data visualisiert globale Entwicklungs- und
-            Klimadaten; deren Grapher ist eine React-Anwendung, die einzelne D3-Module
-            (Skalen, Formen, Geo) nutzt, also D3 als Baukasten statt als Komplettlösung. Der Bayerische Rundfunk (BR Data) ist ein
-            deutsches Beispiel für datengetriebene Recherche. The Pudding macht visuelle Essays,
-            oft sehr verspielt, gut um die kreative Bandbreite zu zeigen.
-          </aside>
-        </section>
-
-        <section>
-          <h3>Dokumentation &amp; Lernressourcen</h3>
-          <ul class="link-list">
-            <li>Offizielle Doku &amp; Getting Started<br>
-              <a href="https://d3js.org/getting-started" target="_blank">d3js.org/getting-started</a></li>
-            <li>API-Referenz<br>
-              <a href="https://d3js.org/api" target="_blank">d3js.org/api</a></li>
-            <li>Über 300 Beispiele (Gallery)<br>
-              <a href="https://observablehq.com/@d3/gallery" target="_blank">observablehq.com/@d3/gallery</a></li>
-            <li>Quellcode<br>
-              <a href="https://github.com/d3/d3" target="_blank">github.com/d3/d3</a></li>
-          </ul>
-          <aside class="notes">
-            Die offizielle Doku auf d3js.org wurde 2023 komplett neu gemacht und ist jetzt
-            deutlich zugänglicher als die berüchtigt knappe alte Version, mit "Getting Started"
-            und durchsuchbarer API-Referenz. Die Gallery auf Observable hat über 300
-            fertige, kommentierte Beispiele, die beste Fundgrube zum Abgucken.
-            Observable selbst ist die Plattform von Mike Bostock: ein Notebook-System, in dem
-            man D3 direkt im Browser schreibt und sofort das Ergebnis sieht, ohne lokales
-            Setup, ohne Server. Zum Lernen und Prototypen ideal. Empfehlung an die Gruppe:
-            Mit einem Gallery-Beispiel starten, es auf Observable forken und verändern,
-            so lernt man D3 am schnellsten.
-          </aside>
-        </section>
-      </section>
-
-      <!-- ============ 6. SPEZIAL-DIAGRAMME ============ -->
+      <!-- ============ 5. SPEZIAL-DIAGRAMME ============ -->
       <section>
         <section data-background-gradient="linear-gradient(135deg, #004f33 0%, #00653f 100%)">
           <h2>Besondere Darstellungsformen</h2>
@@ -390,7 +348,9 @@ const x = d3.scaleLinear()
           <h3>Choroplethen-Karte</h3>
           <p class="chart-caption">Deutschland: Bevölkerungsdichte (Einwohner je km²)</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="map"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="map"></code></pre>
+            </div>
             <div id="chart-map" class="chart-area"></div>
           </div>
           <p class="source">GeoJSON + d3.geoMercator · Log-Farbskala · <code>data/germany-states.geojson</code></p>
@@ -421,7 +381,9 @@ const x = d3.scaleLinear()
           <h3>Arc-Diagramm</h3>
           <p class="chart-caption">Figuren-Netzwerk als Bögen auf einer Linie</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="arc"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="arc"></code></pre>
+            </div>
             <div id="chart-arc" class="chart-area"></div>
           </div>
           <p class="source"><code>data/arc-network.json</code> · Hover hebt Verbindungen hervor</p>
@@ -448,7 +410,9 @@ const x = d3.scaleLinear()
             <button class="demo-btn" data-action="force-reheat">Neu anordnen</button>
           </div>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="force"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="force"></code></pre>
+            </div>
             <div id="chart-force" class="chart-area"></div>
           </div>
           <p class="source">d3.forceSimulation · Knoten ziehbar · <code>data/force-graph.json</code></p>
@@ -479,7 +443,9 @@ const x = d3.scaleLinear()
           <h3>Sankey-Diagramm</h3>
           <p class="chart-caption">Energiefluss: Quelle → Träger → Sektor</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="sankey"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="sankey"></code></pre>
+            </div>
             <div id="chart-sankey" class="chart-area"></div>
           </div>
           <p class="source">d3-sankey · Breite = Flussmenge · <code>data/sankey-energie.json</code></p>
@@ -507,7 +473,9 @@ const x = d3.scaleLinear()
             <button class="demo-btn" data-action="horizon-toggle">Start / Stop</button>
           </div>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="horizon"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="horizon"></code></pre>
+            </div>
             <div id="chart-horizon" class="chart-area"></div>
           </div>
           <p class="source">Gefaltete Flächen, farbkodierte Bänder · simulierter Datenstrom</p>
@@ -533,7 +501,9 @@ const x = d3.scaleLinear()
           <h3>PSR B1919+21</h3>
           <p class="chart-caption">Das "Joy Division"-Diagramm – echte Pulsar-Signale</p>
           <div class="split">
-            <div class="code-pane"><pre><code class="language-javascript" data-src="pulsar"></code></pre></div>
+            <div class="code-pane">
+              <pre><code class="language-javascript" data-src="pulsar"></code></pre>
+            </div>
             <div id="chart-pulsar" class="chart-area"></div>
           </div>
           <p class="source">Ridgeline aus 80 Radiopulsen · <code>data/pulsar.csv</code></p>
@@ -550,11 +520,80 @@ const x = d3.scaleLinear()
             Erstens die z-Skala, die den Signalwert in eine Auslenkung nach OBEN übersetzt,
             sodass Spitzen in die darüberliegende Zeile ragen und sich überlappen. Zweitens,
             und das ist der eigentliche Kniff: Jede Fläche ist deckend gefüllt (hier weiß mit
-            schwarzer Linie, auf dem Plattencover umgekehrt), nicht nur die Linie gezeichnet. Dadurch verdeckt eine vordere (untere) Kurve die Teile der
+            schwarzer Linie, auf dem Plattencover umgekehrt), nicht nur die Linie gezeichnet. Dadurch verdeckt eine
+            vordere (untere) Kurve die Teile der
             dahinterliegenden, es entsteht der Eindruck von Bergkämmen hintereinander.
             Die Zeilen werden von oben nach unten leicht versetzt gestapelt. Reine
             SVG-Pfade, kein 3D, nur geschickte Überlagerung, das finde ich die eleganteste
             Demo dafür, wie weit man mit den D3-Grundbausteinen kommt.
+          </aside>
+        </section>
+      </section>
+
+      <!-- ============ 6. DATA STORIES ============ -->
+      <section>
+        <section data-background-color="#00845B">
+          <h2>Data Stories in freier Wildbahn</h2>
+          <p class="muted">Öffentliche Seiten, die mit D3 gebaut wurden</p>
+        </section>
+
+        <section>
+          <h3>Bekannte Beispiele</h3>
+          <ul class="link-list">
+            <li><strong>The New York Times:</strong> interaktive Wahl- &amp; Klimagrafiken<br>
+              <a href="https://www.nytimes.com/interactive/2021/climate/extreme-summer-heat.html"
+                target="_blank">nytimes.com/interactive</a>
+            </li>
+            <li><strong>Our World in Data:</strong> globale Entwicklungsdaten<br>
+              <a href="https://ourworldindata.org" target="_blank">ourworldindata.org</a>
+            </li>
+            <li><strong>Bayerischer Rundfunk:</strong> BR Data<br>
+              <a href="https://www.br.de/nachrichten/deutschland-welt/wahlkampf-im-netz-grosse-parteiausgaben-und-wenig-transparenz,UeZoduH"
+                target="_blank">br.de/nachrichten (Wahlkampf im Netz)</a>
+            </li>
+            <li><strong>The Pudding:</strong> visuelle Essays<br>
+              <a href="https://pudding.cool" target="_blank">pudding.cool</a>
+            </li>
+          </ul>
+          <aside class="notes">
+            D3 ist kein Spielzeug, sondern Produktionswerkzeug im
+            professionellen Datenjournalismus. Die New York Times ist das Paradebeispiel,
+            Mike Bostock, der D3-Erfinder, war dort selbst Grafik-Redakteur, deshalb die
+            enge Verbindung. Our World in Data visualisiert globale Entwicklungs- und
+            Klimadaten; deren Grapher ist eine React-Anwendung, die einzelne D3-Module
+            (Skalen, Formen, Geo) nutzt, also D3 als Baukasten statt als Komplettlösung. Der Bayerische Rundfunk (BR
+            Data) ist ein
+            deutsches Beispiel für datengetriebene Recherche. The Pudding macht visuelle Essays,
+            oft sehr verspielt, gut um die kreative Bandbreite zu zeigen.
+          </aside>
+        </section>
+
+        <section>
+          <h3>Dokumentation &amp; Lernressourcen</h3>
+          <ul class="link-list">
+            <li>Offizielle Doku &amp; Getting Started<br>
+              <a href="https://d3js.org/getting-started" target="_blank">d3js.org/getting-started</a>
+            </li>
+            <li>API-Referenz<br>
+              <a href="https://d3js.org/api" target="_blank">d3js.org/api</a>
+            </li>
+            <li>Über 300 Beispiele (Gallery)<br>
+              <a href="https://observablehq.com/@d3/gallery" target="_blank">observablehq.com/@d3/gallery</a>
+            </li>
+            <li>Quellcode<br>
+              <a href="https://github.com/d3/d3" target="_blank">github.com/d3/d3</a>
+            </li>
+          </ul>
+          <aside class="notes">
+            Die offizielle Doku auf d3js.org wurde 2023 komplett neu gemacht und ist jetzt
+            deutlich zugänglicher als die berüchtigt knappe alte Version, mit "Getting Started"
+            und durchsuchbarer API-Referenz. Die Gallery auf Observable hat über 300
+            fertige, kommentierte Beispiele, die beste Fundgrube zum Abgucken.
+            Observable selbst ist die Plattform von Mike Bostock: ein Notebook-System, in dem
+            man D3 direkt im Browser schreibt und sofort das Ergebnis sieht, ohne lokales
+            Setup, ohne Server. Zum Lernen und Prototypen ideal. Empfehlung an die Gruppe:
+            Mit einem Gallery-Beispiel starten, es auf Observable forken und verändern,
+            so lernt man D3 am schnellsten.
           </aside>
         </section>
       </section>
@@ -603,4 +642,5 @@ const x = d3.scaleLinear()
   <script src="js/code-viewer.js"></script>
   <script src="js/main.js"></script>
 </body>
+
 </html>
